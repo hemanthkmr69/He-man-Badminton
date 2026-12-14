@@ -48,6 +48,29 @@ async function storeBlob(key,blob){await dbPut('blobs',{id:key,blob});}
 async function blobUrl(key){if(!key)return '';const item=await dbGet('blobs',key);return item?.blob?URL.createObjectURL(item.blob):'';}
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2800);}
 
+
+function ensureMatchActionStyles(){
+  if($('hemanExtraStyles'))return;
+  const s=document.createElement('style');s.id='hemanExtraStyles';
+  s.textContent='.heman-extra-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.heman-extra-controls button{min-height:44px;padding:10px 14px;border-radius:10px}.heman-landscape-btn{border:1px solid rgba(57,237,240,.55);background:rgba(57,237,240,.10);color:inherit}.heman-delete-btn{border:1px solid #d95b5b;background:rgba(217,91,91,.12);color:inherit;margin-top:12px}.heman-landscape-note{font-size:12px;opacity:.78;margin:6px 0 0}';
+  document.head.appendChild(s);
+}
+async function requestLandscapeMode(){
+  try{
+    if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');toast('Landscape orientation requested. Keep the phone sideways.');}
+    else toast('Rotate your iPhone sideways before recording. This browser cannot force landscape mode.');
+  }catch(err){toast('Rotate your iPhone sideways before recording. Landscape lock is not supported here.');}
+}
+function addLandscapeControl(){
+  ensureMatchActionStyles();
+  const holder=document.querySelector('#view-live .camera-controls');
+  if(!holder||$('landscapeRecordBtn'))return;
+  const wrap=document.createElement('div');wrap.className='heman-extra-controls';
+  const btn=document.createElement('button');btn.type='button';btn.id='landscapeRecordBtn';btn.className='heman-landscape-btn';btn.textContent='↻ LANDSCAPE RECORDING';btn.addEventListener('click',requestLandscapeMode);
+  wrap.appendChild(btn);holder.insertAdjacentElement('afterend',wrap);
+  const note=document.createElement('div');note.className='heman-landscape-note';note.textContent='For a wide match video, rotate your phone sideways before starting recording.';wrap.insertAdjacentElement('afterend',note);
+}
+
 function showView(view){
   currentView=view;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${view}`));
@@ -137,7 +160,7 @@ async function createMatch(){
   app.matches.push(m);app.activeMatchId=m.id;activeMatch=m;
   await saveApp();$('liveMatchName').textContent=m.name;$('liveTeamA').textContent=teamA.map(x=>x.name).join(' / ');$('liveTeamB').textContent=teamB.map(x=>x.name).join(' / ');$('scoreA').textContent='0';$('scoreB').textContent='0';
   $('cameraPlaceholder').style.display='flex';$('cameraWrap')?.classList.remove('active','selecting-court');$('cameraPreview').srcObject=null;courtSelectionMode=false;courtDragStart=null;courtDraftRect=null;drawCourtRegion();updateCourtSelectionUI();$('recordBadge').textContent='● READY';$('recordBadge').classList.remove('recording');$('qualityStatus').textContent='Not connected';$('cameraModeLabel').textContent='CAMERA NOT STARTED';$('recordBtn').disabled=false;$('stopRecordBtn').disabled=true;
-  recordingChunkKeys=[];showView('live');
+  recordingChunkKeys=[];addLandscapeControl();showView('live');
 }
 function drawCourtRegion(){
   const canvas=$('courtSelectionCanvas');const wrap=$('cameraWrap');if(!canvas||!wrap)return;
@@ -342,6 +365,17 @@ function reportText(m){
 }
 async function shareReport(id){const m=app.matches.find(x=>x.id===id);if(!m)return;const file=new File([reportText(m)],`he-man-${id.slice(0,8)}-report.txt`,{type:'text/plain'});await shareFile(file,'He-man match report',m.name);}
 async function shareVideo(id){const m=app.matches.find(x=>x.id===id);if(!m)return;const blob=await getVideoBlob(m);if(!blob){toast('No video is saved for this match.');return;}const ext=(m.videoMime||'').includes('mp4')?'mp4':'webm';const file=new File([blob],`he-man-${id.slice(0,8)}-match.${ext}`,{type:m.videoMime||blob.type});await shareFile(file,'He-man match video',m.name);}
+
+async function deleteMatch(id){
+  const m=app.matches.find(x=>x.id===id);if(!m)return;
+  if(m.id===app.activeMatchId||m.status==='in-progress'){toast('Finish the match before deleting it.');return;}
+  if(!window.confirm(`Delete "${m.name}" and its saved video permanently from this device?`))return;
+  for(const key of (m.videoChunks||[])){await dbDelete('blobs',key);}
+  if(m.recorderCheckinPhotoKey)await dbDelete('blobs',m.recorderCheckinPhotoKey);
+  app.matches=app.matches.filter(x=>x.id!==id);await saveApp();
+  toast('Match and its saved video deleted from this device.');showView('matches');
+}
+
 async function openMatchDetail(id){
   const m=app.matches.find(x=>x.id===id);if(!m)return;lastDetailId=id;
   const a=m.teamA.map(p=>p.name).join(' & '),b=m.teamB.map(p=>p.name).join(' & ');
@@ -349,10 +383,10 @@ async function openMatchDetail(id){
   const points=(m.points||[]).map((p,i)=>`<div class="event-row"><span>Point ${i+1} · Team ${p.team}</span><small>${p.at===null?'Manual score':fmtTime(p.at)}</small></div>`).join('')||'<p class="tiny-note">No point events logged.</p>';
   $('matchDetailContent').innerHTML=`<div class="detail-hero"><div class="eyebrow">${m.status.toUpperCase()} / ${m.mode.toUpperCase()}</div><h1>${esc(m.name)}</h1><p>${formatDate(m.createdAt)}</p><div class="detail-score"><div><small class="team-color cyan">TEAM A</small><br/><b>${esc(a)}</b></div><strong>${m.scoreA} : ${m.scoreB}</strong><div style="text-align:right"><small class="team-color orange">TEAM B</small><br/><b>${esc(b)}</b></div></div></div>
   <div class="detail-grid"><div class="detail-metric"><b>${m.points?.length||0}</b><small>POINTS LOGGED</small></div><div class="detail-metric"><b>${m.highlights?.length||0}</b><small>HIGHLIGHT MARKERS</small></div><div class="detail-metric"><b>${m.quality||'—'}</b><small>CAPTURE QUALITY</small></div><div class="detail-metric"><b>${m.courtRegion?.mode==='single-court-full-view'?'FULL VIEW':m.courtRegion?'CUSTOM':'NOT SET'}</b><small>TARGET COURT</small></div><div class="detail-metric"><b>${m.videoChunks?.length?'SAVED':'NO VIDEO'}</b><small>LOCAL RECORDING</small></div></div>
-  <div class="panel" style="margin-top:13px"><h3>Share match</h3><p class="tiny-note">Share the locally saved video or a match report with your phone's sharing options.</p><div class="camera-controls"><button class="primary-btn" id="shareVideoBtn" ${m.videoChunks?.length?'':'disabled'}>SHARE VIDEO</button><button class="outline-btn" id="shareReportBtn">SHARE REPORT</button></div><div id="videoPreviewSlot"></div></div>
+  <div class="panel" style="margin-top:13px"><h3>Share match</h3><p class="tiny-note">Share the locally saved video or a match report with your phone's sharing options.</p><div class="camera-controls"><button class="primary-btn" id="shareVideoBtn" ${m.videoChunks?.length?'':'disabled'}>SHARE VIDEO</button><button class="outline-btn" id="shareReportBtn">SHARE REPORT</button></div><button class="heman-delete-btn" id="deleteMatchBtn">DELETE THIS MATCH</button><div id="videoPreviewSlot"></div></div>
   <div class="panel"><h3>Best rallies & moments</h3><div style="margin-top:10px">${markers}</div></div><div class="panel"><h3>Point log</h3><div style="margin-top:10px">${points}</div></div>
   <div class="notice-card"><span class="notice-icon">✦</span><div><b>AI awards and tactical breakdown — coming module</b><p>Best player, best rally ranking, mind-game analysis, shot technique detection, live commentary and automatic clip extraction require the badminton vision models. This report does not fabricate those results.</p></div></div>`;
-  $('shareVideoBtn')?.addEventListener('click',()=>shareVideo(id));$('shareReportBtn')?.addEventListener('click',()=>shareReport(id));
+  $('shareVideoBtn')?.addEventListener('click',()=>shareVideo(id));$('shareReportBtn')?.addEventListener('click',()=>shareReport(id));$('deleteMatchBtn')?.addEventListener('click',()=>deleteMatch(id));
   if(m.videoChunks?.length){const blob=await getVideoBlob(m);if(blob){const url=URL.createObjectURL(blob);$('videoPreviewSlot').innerHTML=`<video controls playsinline style="width:100%;border-radius:11px;margin-top:12px;background:#000" src="${url}"></video>`;}}
   showView('detail');
 }
