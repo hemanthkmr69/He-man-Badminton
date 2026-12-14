@@ -5,7 +5,6 @@ let db;
 let app = { owner: { name: '', photoKey: '' }, players: [], matches: [], activeMatchId: null };
 let currentView = 'home';
 let draftFormat = 'doubles';
-let draftScoreTarget = 21;
 let draftPhotos = { A: [], B: [] };
 let matchSelfPhotoKey = '';
 let cameraStream = null;
@@ -49,32 +48,8 @@ async function storeBlob(key,blob){await dbPut('blobs',{id:key,blob});}
 async function blobUrl(key){if(!key)return '';const item=await dbGet('blobs',key);return item?.blob?URL.createObjectURL(item.blob):'';}
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2800);}
 
-
-function ensureMatchActionStyles(){
-  if($('hemanExtraStyles'))return;
-  const s=document.createElement('style');s.id='hemanExtraStyles';
-  s.textContent='.heman-extra-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.heman-extra-controls button{min-height:44px;padding:10px 14px;border-radius:10px}.heman-landscape-btn{border:1px solid rgba(57,237,240,.55);background:rgba(57,237,240,.10);color:inherit}.heman-delete-btn{border:1px solid #d95b5b;background:rgba(217,91,91,.12);color:inherit;margin-top:12px}.heman-landscape-note{font-size:12px;opacity:.78;margin:6px 0 0}';
-  document.head.appendChild(s);
-}
-async function requestLandscapeMode(){
-  try{
-    if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');toast('Landscape orientation requested. Keep the phone sideways.');}
-    else toast('Rotate your iPhone sideways before recording. This browser cannot force landscape mode.');
-  }catch(err){toast('Rotate your iPhone sideways before recording. Landscape lock is not supported here.');}
-}
-function addLandscapeControl(){
-  ensureMatchActionStyles();
-  const holder=document.querySelector('#view-live .camera-controls');
-  if(!holder||$('landscapeRecordBtn'))return;
-  const wrap=document.createElement('div');wrap.className='heman-extra-controls';
-  const btn=document.createElement('button');btn.type='button';btn.id='landscapeRecordBtn';btn.className='heman-landscape-btn';btn.textContent='↻ LANDSCAPE RECORDING';btn.addEventListener('click',requestLandscapeMode);
-  wrap.appendChild(btn);holder.insertAdjacentElement('afterend',wrap);
-  const note=document.createElement('div');note.className='heman-landscape-note';note.textContent='For a wide match video, rotate your phone sideways before starting recording.';wrap.insertAdjacentElement('afterend',note);
-}
-
 function showView(view){
   currentView=view;
-  document.body.classList.toggle('heman-live-mode',view==='live');
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${view}`));
   document.querySelectorAll('.nav-item').forEach(v=>v.classList.toggle('active',v.dataset.nav===view));
   if(view==='home') renderHome();
@@ -82,7 +57,6 @@ function showView(view){
   if(view==='players') renderPlayers();
   if(view==='profile') renderProfile();
   if(view==='setup') renderTeamFields();
-  if(view==='live') updateLiveGameLabel();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function photoAvatar(url, name, cls='avatar') {return `<div class="${cls}">${url?`<img src="${url}" alt="${esc(name)}"/>`:esc((name||'?').trim().slice(0,1).toUpperCase()||'?')}</div>`;}
@@ -159,11 +133,11 @@ async function createMatch(){
   const teamA=teams.A.map(p=>ensurePlayerProfile(p.name,p.photoKey));
   const teamB=teams.B.map(p=>ensurePlayerProfile(p.name,p.photoKey));
   const now=Date.now();
-  const m={id:uid(),name:$('matchLabel').value.trim()||`${teamA.map(p=>p.name).join(' & ')} vs ${teamB.map(p=>p.name).join(' & ')}`,createdAt:now,mode:draftFormat,teamA,teamB,scoreA:0,scoreB:0,gameTarget:draftScoreTarget,gamesA:0,gamesB:0,gameNumber:1,gameScores:[],points:[],highlights:[],status:'in-progress',recorderCheckinPhotoKey:matchSelfPhotoKey,videoChunks:[],videoMime:'',quality:'',camera:{},courtRegion:{x:0,y:0,width:1,height:1,mode:'single-court-full-view',selectedAt:now},finishedAt:null};
+  const m={id:uid(),name:$('matchLabel').value.trim()||`${teamA.map(p=>p.name).join(' & ')} vs ${teamB.map(p=>p.name).join(' & ')}`,createdAt:now,mode:draftFormat,teamA,teamB,scoreA:0,scoreB:0,points:[],highlights:[],status:'in-progress',recorderCheckinPhotoKey:matchSelfPhotoKey,videoChunks:[],videoMime:'',quality:'',camera:{},courtRegion:{x:0,y:0,width:1,height:1,mode:'single-court-full-view',selectedAt:now},finishedAt:null};
   app.matches.push(m);app.activeMatchId=m.id;activeMatch=m;
-  await saveApp();$('liveMatchName').textContent=m.name;$('liveTeamA').textContent=teamA.map(x=>x.name).join(' / ');$('liveTeamB').textContent=teamB.map(x=>x.name).join(' / ');$('scoreA').textContent='0';$('scoreB').textContent='0';updateLiveGameLabel();
+  await saveApp();$('liveMatchName').textContent=m.name;$('liveTeamA').textContent=teamA.map(x=>x.name).join(' / ');$('liveTeamB').textContent=teamB.map(x=>x.name).join(' / ');$('scoreA').textContent='0';$('scoreB').textContent='0';
   $('cameraPlaceholder').style.display='flex';$('cameraWrap')?.classList.remove('active','selecting-court');$('cameraPreview').srcObject=null;courtSelectionMode=false;courtDragStart=null;courtDraftRect=null;drawCourtRegion();updateCourtSelectionUI();$('recordBadge').textContent='● READY';$('recordBadge').classList.remove('recording');$('qualityStatus').textContent='Not connected';$('cameraModeLabel').textContent='CAMERA NOT STARTED';$('recordBtn').disabled=false;$('stopRecordBtn').disabled=true;
-  recordingChunkKeys=[];addLandscapeControl();showView('live');
+  recordingChunkKeys=[];showView('live');
 }
 function drawCourtRegion(){
   const canvas=$('courtSelectionCanvas');const wrap=$('cameraWrap');if(!canvas||!wrap)return;
@@ -217,12 +191,10 @@ function wireCourtSelector(){
 async function requestCamera(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera access requires HTTPS and a supported browser.');return false;}
   if(cameraStream) return true;
-  // Default recording preference: request 4K/60 first, then fall back only
-  // when the device/browser cannot provide that capture mode.
   const modes=[
-    {label:'4K · 60 FPS (DEFAULT)',w:3840,h:2160,bitrate:25000000},
-    {label:'1080P · 60 FPS (FALLBACK)',w:1920,h:1080,bitrate:12000000},
-    {label:'720P · 60 FPS (FALLBACK)',w:1280,h:720,bitrate:8000000}
+    {label:'4K · 60 FPS',w:3840,h:2160,bitrate:25000000},
+    {label:'1080P · 60 FPS',w:1920,h:1080,bitrate:12000000},
+    {label:'720P · 60 FPS',w:1280,h:720,bitrate:8000000}
   ];
   let lastError;
   for(const mode of modes){
@@ -233,7 +205,7 @@ async function requestCamera(){
       if(settings.width && settings.width<mode.w*0.9){stream.getTracks().forEach(t=>t.stop());lastError=new Error(`This camera did not meet the ${mode.w} px width request.`);continue;}
       cameraStream=stream;$('cameraPreview').srcObject=stream;$('cameraPreview').play().catch(()=>{});$('cameraPlaceholder').style.display='none';$('cameraWrap')?.classList.add('active');drawCourtRegion();
       const w=settings.width||mode.w,h=settings.height||mode.h,fpsLabel=Number.isFinite(settings.frameRate)?`${Math.round(settings.frameRate)} FPS`:'60 FPS REQUESTED';
-      $('qualityStatus').textContent=`${w}×${h} · ${fpsLabel} · ${w>=3840?'4K DEFAULT':'FALLBACK'}`;$('cameraModeLabel').textContent=`${w>=3840?'4K':w>=1920?'1080P':'720P'} · ${fpsLabel}`;
+      $('qualityStatus').textContent=`${w}×${h} · ${fpsLabel}`;$('cameraModeLabel').textContent=`${mode.label} REQUESTED`;
       activeMatch.quality=`${w}x${h} @ ${fpsLabel}`;activeMatch.camera={width:w,height:h,fps:Number.isFinite(settings.frameRate)?Math.round(settings.frameRate):null};await saveApp();
       toast(`Camera connected: ${w}×${h} · ${fpsLabel}`);return true;
     }catch(err){lastError=err;}
@@ -316,7 +288,7 @@ async function finalizeRecording(){
   await Promise.all(recordingWrites);
   clearInterval(recordingTimer);recordingTimer=null;
   if(!activeMatch)return;
-  activeMatch.videoChunks=[...recordingChunkKeys];activeMatch.videoMime=recordingMime;activeMatch.recordedAt=Date.now();activeMatch.recordedDurationSeconds=Math.max(1,Math.floor((Date.now()-recordingStartedAt)/1000));
+  activeMatch.videoChunks=[...recordingChunkKeys];activeMatch.videoMime=recordingMime;activeMatch.recordedAt=Date.now();
   await saveApp();
   $('recordBtn').disabled=false;$('stopRecordBtn').disabled=true;$('recordBadge').textContent='● SAVED LOCALLY';$('recordBadge').classList.remove('recording');$('cameraModeLabel').textContent='RECORDING SAVED';
   stopRecordingCompositor();
@@ -324,36 +296,11 @@ async function finalizeRecording(){
   toast('Match video with score saved on this device. Open the match and choose SHARE VIDEO to save or share it.');
 }
 function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=='inactive'){mediaRecorder.stop();mediaRecorder=null;}else{stopRecordingCompositor();if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}}}
-async function updateLiveGameLabel(){
-  let label=$('liveGameLabel');
-  if(!label){
-    label=document.createElement('div');label.id='liveGameLabel';
-    label.style.cssText='text-align:center;color:#91a0b8;font:10px ui-monospace,monospace;margin:7px 0';
-    document.querySelector('#view-live .scoreboard')?.insertAdjacentElement('afterend',label);
-  }
-  if(activeMatch)label.textContent=`GAME ${activeMatch.gameNumber||1} · FIRST TO ${activeMatch.gameTarget||21} · GAMES ${activeMatch.gamesA||0} – ${activeMatch.gamesB||0}`;
-}
 async function addPoint(team){
-  const m=activeMatch;if(!m||m.status!=='in-progress')return;
+  const m=activeMatch;if(!m)return;
   if(team==='A')m.scoreA++;else m.scoreB++;
-  m.points.push({id:uid(),team,at:mediaRecorder&&mediaRecorder.state==='recording'?Math.floor((Date.now()-recordingStartedAt)/1000):null,createdAt:Date.now(),game:m.gameNumber||1});
-  const target=m.gameTarget||21;
-  const gameWon=(m.scoreA>=target||m.scoreB>=target)&&Math.abs(m.scoreA-m.scoreB)>=2||m.scoreA===30||m.scoreB===30;
-  if(gameWon){
-    const winner=m.scoreA>m.scoreB?'A':'B';
-    if(winner==='A')m.gamesA=(m.gamesA||0)+1;else m.gamesB=(m.gamesB||0)+1;
-    m.gameScores=m.gameScores||[];m.gameScores.push({game:m.gameNumber||1,a:m.scoreA,b:m.scoreB,winner});
-    if(m.gamesA>=2||m.gamesB>=2){
-      m.status='match-point-complete';
-      toast(`Team ${winner} wins the match!`);
-    }else{
-      m.gameNumber=(m.gameNumber||1)+1;m.scoreA=0;m.scoreB=0;
-      toast(`Team ${winner} wins the game. Next game starting.`);
-    }
-  }
-  $('scoreA').textContent=m.scoreA;$('scoreB').textContent=m.scoreB;
-  await updateLiveGameLabel();await saveApp();
-  if(!gameWon)toast(`Point added to Team ${team}.`);
+  m.points.push({id:uid(),team,at:mediaRecorder&&mediaRecorder.state==='recording'?Math.floor((Date.now()-recordingStartedAt)/1000):null,createdAt:Date.now()});
+  $('scoreA').textContent=m.scoreA;$('scoreB').textContent=m.scoreB;await saveApp();toast(`Point added to Team ${team}.`);
 }
 async function markMoment(type){
   if(!activeMatch)return;
@@ -376,145 +323,13 @@ async function finishMatch(){
   const missing=[...activeMatch.teamA,...activeMatch.teamB].filter(p=>!app.players.find(x=>x.id===p.id)?.photoKey).length;
   const done=activeMatch;activeMatch=null;app.activeMatchId=null;await saveApp();
   toast(missing?`${missing} player photo(s) can be added in Players.`:'Match saved to your local history.');
-  await openMatchDetail(done.id);
-  if(done.videoChunks?.length){
-    generateHighlightVideo(done.id).catch(err=>{
-      console.error('Highlight generation failed:',err);
-      toast('Could not create highlights automatically. You can try again from the match page.');
-    });
-  }
+  openMatchDetail(done.id);
 }
 async function getVideoBlob(m){
   const chunks=[];
   for(const key of (m.videoChunks||[])){const row=await dbGet('blobs',key);if(row?.blob)chunks.push(row.blob);}
   return chunks.length?new Blob(chunks,{type:m.videoMime||chunks[0].type||'video/webm'}):null;
 }
-
-function buildHighlightSegments(m){
-  const duration=Math.max(1,Number(m.recordedDurationSeconds)||0);
-  const candidates=[];
-  (m.highlights||[]).forEach(h=>{
-    if(Number.isFinite(h.seconds))candidates.push({at:h.seconds,priority:h.type==='best-rally'?3:2,label:h.type==='best-rally'?'Best rally':'Marked moment'});
-  });
-  (m.points||[]).forEach(p=>{
-    if(Number.isFinite(p.at))candidates.push({at:p.at,priority:1,label:`Team ${p.team} point`});
-  });
-  candidates.sort((a,b)=>b.priority-a.priority||a.at-b.at);
-  const chosen=[];
-  for(const item of candidates){
-    if(item.at<0||item.at>duration)continue;
-    if(chosen.some(x=>Math.abs(x.at-item.at)<9))continue;
-    const start=Math.max(0,Math.min(duration-12,item.at-(item.priority===3?5:9)));
-    const end=Math.min(duration,start+12);
-    if(end-start<3)continue;
-    chosen.push({...item,start,end});
-    if(chosen.length>=10)break;
-  }
-  return chosen.sort((a,b)=>a.start-b.start);
-}
-function waitForVideoEvent(video,eventName,timeoutMs=12000){
-  return new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>{cleanup();reject(new Error(`Video ${eventName} timed out`));},timeoutMs);
-    const ok=()=>{cleanup();resolve();};
-    const bad=()=>{cleanup();reject(new Error('Could not read the recorded match video.'));};
-    function cleanup(){clearTimeout(timer);video.removeEventListener(eventName,ok);video.removeEventListener('error',bad);}
-    video.addEventListener(eventName,ok,{once:true});video.addEventListener('error',bad,{once:true});
-  });
-}
-async function generateHighlightVideo(id){
-  const m=app.matches.find(x=>x.id===id);if(!m)return;
-  if(m.highlightVideoKey){toast('Highlights are already saved for this match.');return;}
-  const segments=buildHighlightSegments(m);
-  const status=$('highlightStatus');
-  const createBtn=$('createHighlightsBtn');
-  if(!segments.length){
-    if(status)status.textContent='No timed rally or point markers are available. Mark best rallies during the match to create a highlight video.';
-    return;
-  }
-  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
-    if(status)status.textContent='This browser cannot export a combined highlight video. The timed rally markers are still saved.';
-    return;
-  }
-  if(createBtn)createBtn.disabled=true;
-  if(status)status.textContent=`Preparing ${segments.length} clips…`;
-  let sourceUrl='';
-  let canvasStream=null;
-  let recorder=null;
-  try{
-    const sourceBlob=await getVideoBlob(m);
-    if(!sourceBlob)throw new Error('The original match video is missing.');
-    const video=document.createElement('video');
-    video.muted=true;video.playsInline=true;video.preload='auto';
-    sourceUrl=URL.createObjectURL(sourceBlob);video.src=sourceUrl;
-    await waitForVideoEvent(video,'loadedmetadata',20000);
-    if(!Number.isFinite(video.duration)||video.duration<=0)throw new Error('The match video duration could not be read.');
-    const width=Math.min(1280,video.videoWidth||1280);
-    const height=Math.max(1,Math.round(width*(video.videoHeight||720)/(video.videoWidth||1280)));
-    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-    const ctx=canvas.getContext('2d',{alpha:false});
-    const draw=()=>{if(!video.paused&&!video.ended){try{ctx.drawImage(video,0,0,width,height);}catch(e){}requestAnimationFrame(draw);}};
-    canvasStream=canvas.captureStream(24);
-    const mime=chooseMime();
-    recorder=new MediaRecorder(canvasStream,mime?{mimeType:mime,videoBitsPerSecond:4500000}:{videoBitsPerSecond:4500000});
-    const parts=[];
-    recorder.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data);};
-    const stopped=new Promise((resolve,reject)=>{recorder.addEventListener('stop',resolve,{once:true});recorder.addEventListener('error',()=>reject(new Error('Highlight video encoder failed.')),{once:true});});
-    recorder.start(1000);
-    for(let i=0;i<segments.length;i++){
-      const seg=segments[i];
-      if(status)status.textContent=`Creating highlight ${i+1} of ${segments.length}…`;
-      video.pause();
-      if(Math.abs(video.currentTime-seg.start)>0.05){
-        const seeked=waitForVideoEvent(video,'seeked',12000);
-        video.currentTime=seg.start;
-        await seeked;
-      }
-      ctx.drawImage(video,0,0,width,height);
-      await video.play();
-      draw();
-      const clipDone=new Promise((resolve,reject)=>{
-        const check=()=>{
-          if(video.currentTime>=seg.end||video.ended){video.pause();resolve();return;}
-          if(video.error){reject(new Error('A match clip could not be decoded.'));return;}
-          requestAnimationFrame(check);
-        };
-        requestAnimationFrame(check);
-      });
-      await clipDone;
-    }
-    recorder.stop();
-    await stopped;
-    const outputMime=recorder.mimeType||mime||parts[0]?.type||'video/webm';
-    const output=new Blob(parts,{type:outputMime});
-    if(!output.size)throw new Error('The highlight file was empty.');
-    const key=`highlight:${id}`;
-    await storeBlob(key,output);
-    m.highlightVideoKey=key;m.highlightVideoMime=outputMime;
-    m.highlightDurationSeconds=Math.round(segments.reduce((sum,s)=>sum+s.end-s.start,0));
-    m.highlightClipCount=segments.length;
-    await saveApp();
-    if(status)status.textContent=`Highlights ready: ${fmtTime(m.highlightDurationSeconds)} · ${segments.length} clips.`;
-    toast('Your match highlights are ready.');
-    await openMatchDetail(id);
-  }catch(err){
-    console.error(err);
-    if(status)status.textContent=`Highlight export failed: ${err.message}. Your original match video is safe; tap Create Highlights to retry.`;
-    if(createBtn)createBtn.disabled=false;
-  }finally{
-    if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch(e){}}
-    if(canvasStream)canvasStream.getTracks().forEach(t=>t.stop());
-    if(sourceUrl)URL.revokeObjectURL(sourceUrl);
-  }
-}
-async function shareHighlights(id){
-  const m=app.matches.find(x=>x.id===id);if(!m?.highlightVideoKey){toast('Create the highlights first.');return;}
-  const row=await dbGet('blobs',m.highlightVideoKey);
-  if(!row?.blob){toast('The highlight video is not available on this device.');return;}
-  const ext=(m.highlightVideoMime||row.blob.type||'video/webm').includes('mp4')?'mp4':'webm';
-  const file=new File([row.blob],`he-man-${id.slice(0,8)}-highlights.${ext}`,{type:m.highlightVideoMime||row.blob.type});
-  await shareFile(file,'He-man match highlights',`${m.name} · ${m.highlightClipCount||0} clips`);
-}
-
 async function shareFile(file,title,text){
   try{
     if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title,text});return;}
@@ -523,22 +338,10 @@ async function shareFile(file,title,text){
 }
 function reportText(m){
   const playersA=m.teamA.map(p=>p.name).join(' & '),playersB=m.teamB.map(p=>p.name).join(' & ');
-  return [`HE-MAN MATCH REPORT`,`Match: ${m.name}`,`Date: ${formatDate(m.createdAt)}`,`Format: ${m.mode}`,`Team A: ${playersA}`,`Team B: ${playersB}`,`Score: ${m.scoreA} - ${m.scoreB}`,`Points per game: ${m.gameTarget||21}`,`Games won: Team A ${m.gamesA||0} - Team B ${m.gamesB||0}`,`Game scores: ${(m.gameScores||[]).map(g=>`${g.a}-${g.b}`).join(', ')||'Not completed'}`,`Result: ${m.scoreA===m.scoreB?'Draw / not decided':m.scoreA>m.scoreB?'Team A':'Team B'} leading on logged points`,`Logged point events: ${m.points?.length||0}`,`Highlight markers: ${m.highlights?.length||0}`,`Capture quality: ${m.quality||'Not recorded'}`,`Target court area: ${m.courtRegion?.mode==='single-court-full-view'?'Single-court full view':m.courtRegion?'Custom area':'Not set'}`,``,`NOTE: This report contains manually logged score and marker data. AI shot recognition and awards are not yet active.`].join('\n');
+  return [`HE-MAN MATCH REPORT`,`Match: ${m.name}`,`Date: ${formatDate(m.createdAt)}`,`Format: ${m.mode}`,`Team A: ${playersA}`,`Team B: ${playersB}`,`Score: ${m.scoreA} - ${m.scoreB}`,`Result: ${m.scoreA===m.scoreB?'Draw / not decided':m.scoreA>m.scoreB?'Team A':'Team B'} leading on logged points`,`Logged point events: ${m.points?.length||0}`,`Highlight markers: ${m.highlights?.length||0}`,`Capture quality: ${m.quality||'Not recorded'}`,`Target court area: ${m.courtRegion?.mode==='single-court-full-view'?'Single-court full view':m.courtRegion?'Custom area':'Not set'}`,``,`NOTE: This report contains manually logged score and marker data. AI shot recognition and awards are not yet active.`].join('\n');
 }
 async function shareReport(id){const m=app.matches.find(x=>x.id===id);if(!m)return;const file=new File([reportText(m)],`he-man-${id.slice(0,8)}-report.txt`,{type:'text/plain'});await shareFile(file,'He-man match report',m.name);}
 async function shareVideo(id){const m=app.matches.find(x=>x.id===id);if(!m)return;const blob=await getVideoBlob(m);if(!blob){toast('No video is saved for this match.');return;}const ext=(m.videoMime||'').includes('mp4')?'mp4':'webm';const file=new File([blob],`he-man-${id.slice(0,8)}-match.${ext}`,{type:m.videoMime||blob.type});await shareFile(file,'He-man match video',m.name);}
-
-async function deleteMatch(id){
-  const m=app.matches.find(x=>x.id===id);if(!m)return;
-  if(m.id===app.activeMatchId||m.status==='in-progress'){toast('Finish the match before deleting it.');return;}
-  if(!window.confirm(`Delete "${m.name}" and its saved video permanently from this device?`))return;
-  for(const key of (m.videoChunks||[])){await dbDelete('blobs',key);}
-  if(m.highlightVideoKey)await dbDelete('blobs',m.highlightVideoKey);
-  if(m.recorderCheckinPhotoKey)await dbDelete('blobs',m.recorderCheckinPhotoKey);
-  app.matches=app.matches.filter(x=>x.id!==id);await saveApp();
-  toast('Match and its saved video deleted from this device.');showView('matches');
-}
-
 async function openMatchDetail(id){
   const m=app.matches.find(x=>x.id===id);if(!m)return;lastDetailId=id;
   const a=m.teamA.map(p=>p.name).join(' & '),b=m.teamB.map(p=>p.name).join(' & ');
@@ -546,14 +349,10 @@ async function openMatchDetail(id){
   const points=(m.points||[]).map((p,i)=>`<div class="event-row"><span>Point ${i+1} · Team ${p.team}</span><small>${p.at===null?'Manual score':fmtTime(p.at)}</small></div>`).join('')||'<p class="tiny-note">No point events logged.</p>';
   $('matchDetailContent').innerHTML=`<div class="detail-hero"><div class="eyebrow">${m.status.toUpperCase()} / ${m.mode.toUpperCase()}</div><h1>${esc(m.name)}</h1><p>${formatDate(m.createdAt)}</p><div class="detail-score"><div><small class="team-color cyan">TEAM A</small><br/><b>${esc(a)}</b></div><strong>${m.scoreA} : ${m.scoreB}</strong><div style="text-align:right"><small class="team-color orange">TEAM B</small><br/><b>${esc(b)}</b></div></div></div>
   <div class="detail-grid"><div class="detail-metric"><b>${m.points?.length||0}</b><small>POINTS LOGGED</small></div><div class="detail-metric"><b>${m.highlights?.length||0}</b><small>HIGHLIGHT MARKERS</small></div><div class="detail-metric"><b>${m.quality||'—'}</b><small>CAPTURE QUALITY</small></div><div class="detail-metric"><b>${m.courtRegion?.mode==='single-court-full-view'?'FULL VIEW':m.courtRegion?'CUSTOM':'NOT SET'}</b><small>TARGET COURT</small></div><div class="detail-metric"><b>${m.videoChunks?.length?'SAVED':'NO VIDEO'}</b><small>LOCAL RECORDING</small></div></div>
-  <div class="panel" style="margin-top:13px"><h3>Match highlights</h3><p class="tiny-note" id="highlightStatus">${m.highlightVideoKey?`Highlights saved · ${m.highlightClipCount||0} clips · ${fmtTime(m.highlightDurationSeconds||0)}`:'He-man selects short clips around your Best Rally, Moment and point markers. Aim for 1–2 minutes total.'}</p><div class="camera-controls"><button class="primary-btn" id="createHighlightsBtn" ${m.videoChunks?.length?'':'disabled'}>${m.highlightVideoKey?'HIGHLIGHTS READY':'CREATE 1–2 MIN HIGHLIGHTS'}</button><button class="outline-btn" id="shareHighlightsBtn" ${m.highlightVideoKey?'':'disabled'}>SHARE HIGHLIGHTS</button></div><div id="highlightPreviewSlot"></div></div>
-  <div class="panel" style="margin-top:13px"><h3>Share match</h3><p class="tiny-note">Share the locally saved video or a match report with your phone's sharing options.</p><div class="camera-controls"><button class="primary-btn" id="shareVideoBtn" ${m.videoChunks?.length?'':'disabled'}>SHARE VIDEO</button><button class="outline-btn" id="shareReportBtn">SHARE REPORT</button></div><button class="heman-delete-btn" id="deleteMatchBtn">DELETE THIS MATCH</button><div id="videoPreviewSlot"></div></div>
+  <div class="panel" style="margin-top:13px"><h3>Share match</h3><p class="tiny-note">Share the locally saved video or a match report with your phone's sharing options.</p><div class="camera-controls"><button class="primary-btn" id="shareVideoBtn" ${m.videoChunks?.length?'':'disabled'}>SHARE VIDEO</button><button class="outline-btn" id="shareReportBtn">SHARE REPORT</button></div><div id="videoPreviewSlot"></div></div>
   <div class="panel"><h3>Best rallies & moments</h3><div style="margin-top:10px">${markers}</div></div><div class="panel"><h3>Point log</h3><div style="margin-top:10px">${points}</div></div>
   <div class="notice-card"><span class="notice-icon">✦</span><div><b>AI awards and tactical breakdown — coming module</b><p>Best player, best rally ranking, mind-game analysis, shot technique detection, live commentary and automatic clip extraction require the badminton vision models. This report does not fabricate those results.</p></div></div>`;
-  $('shareVideoBtn')?.addEventListener('click',()=>shareVideo(id));$('shareReportBtn')?.addEventListener('click',()=>shareReport(id));$('deleteMatchBtn')?.addEventListener('click',()=>deleteMatch(id));
-  $('createHighlightsBtn')?.addEventListener('click',()=>generateHighlightVideo(id));
-  $('shareHighlightsBtn')?.addEventListener('click',()=>shareHighlights(id));
-  if(m.highlightVideoKey){const row=await dbGet('blobs',m.highlightVideoKey);if(row?.blob){const hurl=URL.createObjectURL(row.blob);$('highlightPreviewSlot').innerHTML=`<video controls playsinline style="width:100%;border-radius:11px;margin-top:12px;background:#000" src="${hurl}"></video>`;}}
+  $('shareVideoBtn')?.addEventListener('click',()=>shareVideo(id));$('shareReportBtn')?.addEventListener('click',()=>shareReport(id));
   if(m.videoChunks?.length){const blob=await getVideoBlob(m);if(blob){const url=URL.createObjectURL(blob);$('videoPreviewSlot').innerHTML=`<video controls playsinline style="width:100%;border-radius:11px;margin-top:12px;background:#000" src="${url}"></video>`;}}
   showView('detail');
 }
@@ -571,13 +370,12 @@ function wire(){
   });
   $('heroStartBtn').onclick=beginSetup;$('profileTopBtn').onclick=()=>showView('profile');$('editProfileBtn').onclick=()=>showView('profile');
   $('formatSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-format]');if(!b)return;draftFormat=b.dataset.format;document.querySelectorAll('[data-format]').forEach(x=>x.classList.toggle('selected',x===b));draftPhotos={A:[],B:[]};renderTeamFields();});
-  $('scoreTargetSwitch')?.addEventListener('click',e=>{const b=e.target.closest('[data-target]');if(!b)return;draftScoreTarget=Number(b.dataset.target)===15?15:21;document.querySelectorAll('#scoreTargetSwitch [data-target]').forEach(x=>x.classList.toggle('selected',x===b));});
   $('createMatchBtn').onclick=createMatch;
   $('matchSelfPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;matchSelfPhotoKey=`checkin-photo-${uid()}`;await handlePhotoInput(f,matchSelfPhotoKey);const url=await blobUrl(matchSelfPhotoKey);$('matchCheckinAvatar').innerHTML=url?`<img src="${url}" alt="Match-day photo"/>`:'+';$('matchPhotoLabel').textContent='Match-day photo saved on this device.';toast('Match-day photo added.');});
   $('ownerPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;app.owner.photoKey='owner-photo';await handlePhotoInput(f,app.owner.photoKey);await saveApp();await renderProfile();toast('Recorder photo saved on this device.');});
   $('saveOwnerBtn').onclick=saveOwnerProfile;
   ['A','B'].forEach(team=>{ $(`team${team}Fields`).addEventListener('change',e=>{const input=e.target.closest('input[type=file]');if(!input)return;const match=input.id.match(/^photo([AB])(\d)$/);if(!match)return;const i=Number(match[2]);const file=input.files?.[0];if(!file)return;const key=`player-photo-draft-${team}-${i}-${uid()}`;handlePhotoInput(file,key).then(()=>{draftPhotos[team][i]=key;toast('Player photo added.');});}); });
-  $('enableCameraBtn').onclick=async()=>{await requestLandscapeMode();await requestCamera();};wireCourtSelector();$('recordBtn').onclick=startRecording;$('stopRecordBtn').onclick=stopRecording;
+  $('enableCameraBtn').onclick=requestCamera;wireCourtSelector();$('recordBtn').onclick=startRecording;$('stopRecordBtn').onclick=stopRecording;
   $('pointA').onclick=()=>addPoint('A');$('pointB').onclick=()=>addPoint('B');$('markRallyBtn').onclick=()=>markMoment('best-rally');$('markMomentBtn').onclick=()=>markMoment('moment');$('finishMatchBtn').onclick=finishMatch;
   $('allPlayers').addEventListener('change',async e=>{const input=e.target.closest('input[data-player-photo]');if(!input?.files?.[0])return;const p=app.players.find(x=>x.id===input.dataset.playerPhoto);if(!p)return;const key=`player-photo-${p.id}`;await handlePhotoInput(input.files[0],key);p.photoKey=key;await saveApp();renderPlayers();toast(`${p.name}'s photo saved.`);});
   $('exportBackupBtn').onclick=async()=>{const backup={product:'He-man',exportedAt:new Date().toISOString(),owner:app.owner,players:app.players,matches:app.matches,note:'Metadata backup only. Large video files and photos remain in local device storage.'};const file=new File([JSON.stringify(backup,null,2)],'he-man-local-backup.json',{type:'application/json'});await shareFile(file,'He-man local backup','Player profiles and match metadata');};
@@ -586,7 +384,7 @@ function wire(){
 async function init(){
   db=await openDB();const saved=await dbGet('meta','app');if(saved?.value)app=saved.value;
   wire();renderTeamFields();await renderHome();
-  if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
+  if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=heman-premium-20261214-2',{updateViaCache:'none'}).then(reg=>reg.update()).catch(console.warn);
   if(!app.owner.name||!app.owner.photoKey){setTimeout(()=>toast('Set up your required recorder profile before your first match.'),500);}
 }
 init().catch(err=>{console.error(err);document.body.insertAdjacentHTML('beforeend',`<div style="padding:20px;color:#fff">He-man could not initialise local storage: ${esc(err.message)}</div>`);});
