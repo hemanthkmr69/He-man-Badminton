@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#070b16" />
+  <meta name="theme-color" content="#050505" />
   <meta name="description" content="He-man — AI badminton match companion" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="He-man" />
@@ -18,7 +18,7 @@
     <header class="topbar">
       <div class="brand-lockup">
         <img src="heman-icon-192.png" alt="He-man" class="brand-icon" />
-        <div><div class="brand-name">HE-MAN<span>™</span></div><div class="brand-sub">AI BADMINTON INTELLIGENCE</div></div>
+        <div><div class="brand-name">HE-MAN<span>™</span></div><div class="brand-sub">AI BADMINTON COMPANION</div></div>
       </div>
       <button class="icon-btn" id="profileTopBtn" aria-label="Profile">◉</button>
     </header>
@@ -58,12 +58,8 @@
         </div>
 
         <div class="panel score-format-panel">
-          <div class="panel-title"><span class="step-number">03</span><div><h3>Points per game</h3><p>Select the winning score before starting the match.</p></div></div>
-          <div class="segmented score-target-switch" id="scoreTargetSwitch" role="group" aria-label="Points per game">
-            <button type="button" class="selected" data-target="21" aria-pressed="true">21 POINTS</button>
-            <button type="button" data-target="15" aria-pressed="false">15 POINTS</button>
-          </div>
-          <p class="score-target-help" id="scoreTargetHelp">Selected: 21 points per game. Standard badminton scoring.</p>
+          <div class="panel-title"><span class="step-number">03</span><div><h3>Points per game</h3><p>Choose the scoring target before the first serve.</p></div></div>
+          <div class="segmented" id="scoreTargetSwitch"><button type="button" class="selected" data-target="21">21 POINTS</button><button type="button" data-target="15">15 POINTS</button></div>
         </div>
 
         <div class="panel team-panel team-a">
