@@ -1,0 +1,9 @@
+{
+  "name": "he-man-ai-badminton",
+  "version": "0.3.0",
+  "private": true,
+  "description": "He-man cross-platform AI badminton match companion PWA",
+  "scripts": {
+    "start": "python3 -m http.server 8000"
+  }
+}

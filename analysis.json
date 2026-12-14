@@ -1,0 +1,5216 @@
+{
+  "video": "IMG_0426.mp4",
+  "duration_seconds": 207.1,
+  "fps": 30.0,
+  "frame_count": 6213,
+  "width": 910,
+  "height": 512,
+  "sample_interval_seconds": 1.5,
+  "sample_count": 139,
+  "court_roi_px": {
+    "x": 0,
+    "y": 0,
+    "width": 910,
+    "height": 512
+  },
+  "court_mode": "single fixed camera view / user-supplied ROI",
+  "person_proposals_per_sample": {
+    "min": 1,
+    "max": 5,
+    "mean": 2.79
+  },
+  "track_candidate_count": 33,
+  "track_candidates": [
+    {
+      "track_candidate_id": "T19",
+      "observations": 42,
+      "first_seen_s": 132.0,
+      "last_seen_s": 207.0,
+      "path_length_px": 1927.2,
+      "mean_step_speed_px_s": 27.6,
+      "max_step_speed_px_s": 77.7,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T08",
+      "observations": 39,
+      "first_seen_s": 40.5,
+      "last_seen_s": 123.0,
+      "path_length_px": 1711.8,
+      "mean_step_speed_px_s": 21.5,
+      "max_step_speed_px_s": 79.5,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T01",
+      "observations": 37,
+      "first_seen_s": 0.0,
+      "last_seen_s": 75.0,
+      "path_length_px": 1709.3,
+      "mean_step_speed_px_s": 24.0,
+      "max_step_speed_px_s": 80.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T24",
+      "observations": 36,
+      "first_seen_s": 147.0,
+      "last_seen_s": 207.0,
+      "path_length_px": 1234.6,
+      "mean_step_speed_px_s": 21.7,
+      "max_step_speed_px_s": 64.3,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T09",
+      "observations": 24,
+      "first_seen_s": 49.5,
+      "last_seen_s": 91.5,
+      "path_length_px": 536.1,
+      "mean_step_speed_px_s": 13.1,
+      "max_step_speed_px_s": 55.3,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T06",
+      "observations": 23,
+      "first_seen_s": 18.0,
+      "last_seen_s": 61.5,
+      "path_length_px": 662.9,
+      "mean_step_speed_px_s": 16.7,
+      "max_step_speed_px_s": 88.5,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T03",
+      "observations": 21,
+      "first_seen_s": 0.0,
+      "last_seen_s": 33.0,
+      "path_length_px": 705.8,
+      "mean_step_speed_px_s": 21.7,
+      "max_step_speed_px_s": 60.2,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T04",
+      "observations": 20,
+      "first_seen_s": 0.0,
+      "last_seen_s": 40.5,
+      "path_length_px": 437.6,
+      "mean_step_speed_px_s": 9.6,
+      "max_step_speed_px_s": 36.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T29",
+      "observations": 20,
+      "first_seen_s": 171.0,
+      "last_seen_s": 207.0,
+      "path_length_px": 774.9,
+      "mean_step_speed_px_s": 22.4,
+      "max_step_speed_px_s": 92.2,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T14",
+      "observations": 19,
+      "first_seen_s": 93.0,
+      "last_seen_s": 123.0,
+      "path_length_px": 862.3,
+      "mean_step_speed_px_s": 30.5,
+      "max_step_speed_px_s": 91.9,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T11",
+      "observations": 17,
+      "first_seen_s": 75.0,
+      "last_seen_s": 100.5,
+      "path_length_px": 765.4,
+      "mean_step_speed_px_s": 31.4,
+      "max_step_speed_px_s": 80.3,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T16",
+      "observations": 13,
+      "first_seen_s": 105.0,
+      "last_seen_s": 124.5,
+      "path_length_px": 504.9,
+      "mean_step_speed_px_s": 25.7,
+      "max_step_speed_px_s": 56.9,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T20",
+      "observations": 9,
+      "first_seen_s": 132.0,
+      "last_seen_s": 144.0,
+      "path_length_px": 572.2,
+      "mean_step_speed_px_s": 47.7,
+      "max_step_speed_px_s": 89.2,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T26",
+      "observations": 9,
+      "first_seen_s": 148.5,
+      "last_seen_s": 162.0,
+      "path_length_px": 262.0,
+      "mean_step_speed_px_s": 16.6,
+      "max_step_speed_px_s": 54.7,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T02",
+      "observations": 7,
+      "first_seen_s": 0.0,
+      "last_seen_s": 10.5,
+      "path_length_px": 57.7,
+      "mean_step_speed_px_s": 6.0,
+      "max_step_speed_px_s": 22.3,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T17",
+      "observations": 7,
+      "first_seen_s": 118.5,
+      "last_seen_s": 132.0,
+      "path_length_px": 53.4,
+      "mean_step_speed_px_s": 4.5,
+      "max_step_speed_px_s": 8.7,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T18",
+      "observations": 7,
+      "first_seen_s": 124.5,
+      "last_seen_s": 135.0,
+      "path_length_px": 300.1,
+      "mean_step_speed_px_s": 32.7,
+      "max_step_speed_px_s": 76.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T31",
+      "observations": 6,
+      "first_seen_s": 181.5,
+      "last_seen_s": 193.5,
+      "path_length_px": 143.7,
+      "mean_step_speed_px_s": 15.8,
+      "max_step_speed_px_s": 32.3,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T13",
+      "observations": 4,
+      "first_seen_s": 90.0,
+      "last_seen_s": 94.5,
+      "path_length_px": 111.5,
+      "mean_step_speed_px_s": 24.8,
+      "max_step_speed_px_s": 37.6,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T22",
+      "observations": 4,
+      "first_seen_s": 138.0,
+      "last_seen_s": 142.5,
+      "path_length_px": 46.2,
+      "mean_step_speed_px_s": 10.3,
+      "max_step_speed_px_s": 20.9,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T28",
+      "observations": 4,
+      "first_seen_s": 169.5,
+      "last_seen_s": 174.0,
+      "path_length_px": 357.4,
+      "mean_step_speed_px_s": 79.4,
+      "max_step_speed_px_s": 107.5,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T10",
+      "observations": 3,
+      "first_seen_s": 67.5,
+      "last_seen_s": 72.0,
+      "path_length_px": 67.8,
+      "mean_step_speed_px_s": 12.6,
+      "max_step_speed_px_s": 19.9,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T12",
+      "observations": 3,
+      "first_seen_s": 81.0,
+      "last_seen_s": 84.0,
+      "path_length_px": 68.9,
+      "mean_step_speed_px_s": 23.0,
+      "max_step_speed_px_s": 38.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T15",
+      "observations": 3,
+      "first_seen_s": 97.5,
+      "last_seen_s": 100.5,
+      "path_length_px": 38.1,
+      "mean_step_speed_px_s": 12.7,
+      "max_step_speed_px_s": 17.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T30",
+      "observations": 2,
+      "first_seen_s": 174.0,
+      "last_seen_s": 175.5,
+      "path_length_px": 42.0,
+      "mean_step_speed_px_s": 28.0,
+      "max_step_speed_px_s": 28.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T32",
+      "observations": 2,
+      "first_seen_s": 189.0,
+      "last_seen_s": 190.5,
+      "path_length_px": 108.5,
+      "mean_step_speed_px_s": 72.4,
+      "max_step_speed_px_s": 72.4,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T05",
+      "observations": 1,
+      "first_seen_s": 4.5,
+      "last_seen_s": 4.5,
+      "path_length_px": 0,
+      "mean_step_speed_px_s": 0.0,
+      "max_step_speed_px_s": 0.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T07",
+      "observations": 1,
+      "first_seen_s": 34.5,
+      "last_seen_s": 34.5,
+      "path_length_px": 0,
+      "mean_step_speed_px_s": 0.0,
+      "max_step_speed_px_s": 0.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T21",
+      "observations": 1,
+      "first_seen_s": 132.0,
+      "last_seen_s": 132.0,
+      "path_length_px": 0,
+      "mean_step_speed_px_s": 0.0,
+      "max_step_speed_px_s": 0.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T23",
+      "observations": 1,
+      "first_seen_s": 141.0,
+      "last_seen_s": 141.0,
+      "path_length_px": 0,
+      "mean_step_speed_px_s": 0.0,
+      "max_step_speed_px_s": 0.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T25",
+      "observations": 1,
+      "first_seen_s": 147.0,
+      "last_seen_s": 147.0,
+      "path_length_px": 0,
+      "mean_step_speed_px_s": 0.0,
+      "max_step_speed_px_s": 0.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T27",
+      "observations": 1,
+      "first_seen_s": 162.0,
+      "last_seen_s": 162.0,
+      "path_length_px": 0,
+      "mean_step_speed_px_s": 0.0,
+      "max_step_speed_px_s": 0.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    },
+    {
+      "track_candidate_id": "T33",
+      "observations": 1,
+      "first_seen_s": 204.0,
+      "last_seen_s": 204.0,
+      "path_length_px": 0,
+      "mean_step_speed_px_s": 0.0,
+      "max_step_speed_px_s": 0.0,
+      "warning": "temporary HOG box association; not a verified player identity"
+    }
+  ],
+  "samples": [
+    {
+      "time_seconds": 0.0,
+      "detections": [
+        {
+          "box": [
+            249,
+            159,
+            134,
+            268
+          ],
+          "hog_score": 2.421
+        },
+        {
+          "box": [
+            573,
+            177,
+            69,
+            138
+          ],
+          "hog_score": 1.217
+        },
+        {
+          "box": [
+            139,
+            170,
+            113,
+            226
+          ],
+          "hog_score": 1.001
+        },
+        {
+          "box": [
+            709,
+            165,
+            78,
+            156
+          ],
+          "hog_score": 0.249
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 1.5,
+      "detections": [
+        {
+          "box": [
+            119,
+            131,
+            159,
+            317
+          ],
+          "hog_score": 2.269
+        },
+        {
+          "box": [
+            312,
+            151,
+            120,
+            240
+          ],
+          "hog_score": 1.932
+        },
+        {
+          "box": [
+            571,
+            180,
+            71,
+            142
+          ],
+          "hog_score": 1.169
+        },
+        {
+          "box": [
+            719,
+            165,
+            79,
+            158
+          ],
+          "hog_score": 0.617
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 3.0,
+      "detections": [
+        {
+          "box": [
+            402,
+            151,
+            122,
+            243
+          ],
+          "hog_score": 2.745
+        },
+        {
+          "box": [
+            137,
+            147,
+            135,
+            270
+          ],
+          "hog_score": 1.814
+        },
+        {
+          "box": [
+            715,
+            167,
+            74,
+            149
+          ],
+          "hog_score": 0.775
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 4.5,
+      "detections": [
+        {
+          "box": [
+            398,
+            151,
+            123,
+            246
+          ],
+          "hog_score": 1.58
+        },
+        {
+          "box": [
+            566,
+            185,
+            66,
+            132
+          ],
+          "hog_score": 0.957
+        },
+        {
+          "box": [
+            715,
+            178,
+            71,
+            142
+          ],
+          "hog_score": 0.749
+        },
+        {
+          "box": [
+            145,
+            171,
+            133,
+            266
+          ],
+          "hog_score": 0.531
+        },
+        {
+          "box": [
+            405,
+            316,
+            98,
+            195
+          ],
+          "hog_score": 0.505
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "time_seconds": 6.0,
+      "detections": [
+        {
+          "box": [
+            401,
+            166,
+            111,
+            221
+          ],
+          "hog_score": 2.347
+        },
+        {
+          "box": [
+            709,
+            171,
+            76,
+            152
+          ],
+          "hog_score": 1.114
+        },
+        {
+          "box": [
+            142,
+            158,
+            139,
+            277
+          ],
+          "hog_score": 1.093
+        },
+        {
+          "box": [
+            566,
+            185,
+            66,
+            132
+          ],
+          "hog_score": 0.748
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 7.5,
+      "detections": [
+        {
+          "box": [
+            711,
+            172,
+            76,
+            152
+          ],
+          "hog_score": 1.614
+        },
+        {
+          "box": [
+            397,
+            152,
+            121,
+            242
+          ],
+          "hog_score": 1.197
+        },
+        {
+          "box": [
+            563,
+            192,
+            66,
+            130
+          ],
+          "hog_score": 0.669
+        },
+        {
+          "box": [
+            161,
+            175,
+            125,
+            250
+          ],
+          "hog_score": 0.388
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 9.0,
+      "detections": [
+        {
+          "box": [
+            559,
+            188,
+            66,
+            132
+          ],
+          "hog_score": 1.179
+        },
+        {
+          "box": [
+            710,
+            172,
+            73,
+            146
+          ],
+          "hog_score": 0.84
+        },
+        {
+          "box": [
+            385,
+            164,
+            113,
+            225
+          ],
+          "hog_score": 0.778
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T02",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 10.5,
+      "detections": [
+        {
+          "box": [
+            92,
+            172,
+            117,
+            233
+          ],
+          "hog_score": 1.953
+        },
+        {
+          "box": [
+            371,
+            163,
+            126,
+            251
+          ],
+          "hog_score": 1.458
+        },
+        {
+          "box": [
+            709,
+            171,
+            76,
+            153
+          ],
+          "hog_score": 0.618
+        },
+        {
+          "box": [
+            590,
+            189,
+            70,
+            140
+          ],
+          "hog_score": 0.434
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 12.0,
+      "detections": [
+        {
+          "box": [
+            161,
+            152,
+            122,
+            243
+          ],
+          "hog_score": 1.378
+        }
+      ],
+      "visible_track_candidates": [
+        "T03"
+      ]
+    },
+    {
+      "time_seconds": 13.5,
+      "detections": [
+        {
+          "box": [
+            178,
+            171,
+            95,
+            190
+          ],
+          "hog_score": 1.786
+        },
+        {
+          "box": [
+            752,
+            169,
+            74,
+            147
+          ],
+          "hog_score": 1.058
+        },
+        {
+          "box": [
+            393,
+            157,
+            136,
+            272
+          ],
+          "hog_score": 0.997
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 15.0,
+      "detections": [
+        {
+          "box": [
+            160,
+            160,
+            118,
+            235
+          ],
+          "hog_score": 0.656
+        }
+      ],
+      "visible_track_candidates": [
+        "T03"
+      ]
+    },
+    {
+      "time_seconds": 16.5,
+      "detections": [
+        {
+          "box": [
+            318,
+            172,
+            111,
+            222
+          ],
+          "hog_score": 1.566
+        }
+      ],
+      "visible_track_candidates": [
+        "T01"
+      ]
+    },
+    {
+      "time_seconds": 18.0,
+      "detections": [
+        {
+          "box": [
+            151,
+            172,
+            83,
+            166
+          ],
+          "hog_score": 1.143
+        },
+        {
+          "box": [
+            731,
+            176,
+            73,
+            145
+          ],
+          "hog_score": 0.821
+        },
+        {
+          "box": [
+            589,
+            190,
+            68,
+            136
+          ],
+          "hog_score": 0.658
+        }
+      ],
+      "visible_track_candidates": [
+        "T03",
+        "T04",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 19.5,
+      "detections": [
+        {
+          "box": [
+            132,
+            138,
+            115,
+            229
+          ],
+          "hog_score": 1.456
+        },
+        {
+          "box": [
+            396,
+            155,
+            124,
+            248
+          ],
+          "hog_score": 1.417
+        },
+        {
+          "box": [
+            710,
+            173,
+            75,
+            150
+          ],
+          "hog_score": 1.191
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 21.0,
+      "detections": [
+        {
+          "box": [
+            162,
+            144,
+            124,
+            248
+          ],
+          "hog_score": 1.687
+        },
+        {
+          "box": [
+            726,
+            169,
+            87,
+            173
+          ],
+          "hog_score": 0.601
+        },
+        {
+          "box": [
+            475,
+            153,
+            123,
+            247
+          ],
+          "hog_score": 0.404
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 22.5,
+      "detections": [
+        {
+          "box": [
+            243,
+            147,
+            139,
+            278
+          ],
+          "hog_score": 1.738
+        },
+        {
+          "box": [
+            612,
+            183,
+            70,
+            140
+          ],
+          "hog_score": 0.925
+        }
+      ],
+      "visible_track_candidates": [
+        "T03",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 24.0,
+      "detections": [
+        {
+          "box": [
+            215,
+            150,
+            121,
+            241
+          ],
+          "hog_score": 1.662
+        },
+        {
+          "box": [
+            544,
+            160,
+            130,
+            259
+          ],
+          "hog_score": 1.593
+        },
+        {
+          "box": [
+            662,
+            168,
+            78,
+            156
+          ],
+          "hog_score": 0.274
+        }
+      ],
+      "visible_track_candidates": [
+        "T03",
+        "T04",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 25.5,
+      "detections": [
+        {
+          "box": [
+            120,
+            140,
+            144,
+            288
+          ],
+          "hog_score": 3.404
+        },
+        {
+          "box": [
+            360,
+            155,
+            118,
+            235
+          ],
+          "hog_score": 1.507
+        },
+        {
+          "box": [
+            614,
+            181,
+            70,
+            140
+          ],
+          "hog_score": 0.678
+        },
+        {
+          "box": [
+            648,
+            172,
+            71,
+            141
+          ],
+          "hog_score": 0.523
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T04",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 27.0,
+      "detections": [
+        {
+          "box": [
+            338,
+            149,
+            120,
+            239
+          ],
+          "hog_score": 2.276
+        },
+        {
+          "box": [
+            150,
+            146,
+            125,
+            250
+          ],
+          "hog_score": 1.92
+        },
+        {
+          "box": [
+            619,
+            179,
+            72,
+            144
+          ],
+          "hog_score": 0.56
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 28.5,
+      "detections": [
+        {
+          "box": [
+            334,
+            155,
+            114,
+            227
+          ],
+          "hog_score": 3.03
+        },
+        {
+          "box": [
+            197,
+            150,
+            135,
+            270
+          ],
+          "hog_score": 2.543
+        },
+        {
+          "box": [
+            605,
+            180,
+            73,
+            146
+          ],
+          "hog_score": 2.018
+        },
+        {
+          "box": [
+            673,
+            169,
+            75,
+            149
+          ],
+          "hog_score": 1.16
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T04",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 30.0,
+      "detections": [
+        {
+          "box": [
+            163,
+            153,
+            132,
+            263
+          ],
+          "hog_score": 2.963
+        },
+        {
+          "box": [
+            335,
+            160,
+            108,
+            216
+          ],
+          "hog_score": 2.716
+        },
+        {
+          "box": [
+            614,
+            180,
+            72,
+            143
+          ],
+          "hog_score": 0.608
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 31.5,
+      "detections": [
+        {
+          "box": [
+            333,
+            155,
+            111,
+            222
+          ],
+          "hog_score": 2.652
+        },
+        {
+          "box": [
+            148,
+            153,
+            128,
+            255
+          ],
+          "hog_score": 1.266
+        },
+        {
+          "box": [
+            613,
+            181,
+            69,
+            139
+          ],
+          "hog_score": 1.091
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 33.0,
+      "detections": [
+        {
+          "box": [
+            356,
+            150,
+            114,
+            227
+          ],
+          "hog_score": 1.465
+        },
+        {
+          "box": [
+            710,
+            175,
+            76,
+            152
+          ],
+          "hog_score": 1.239
+        },
+        {
+          "box": [
+            195,
+            148,
+            142,
+            285
+          ],
+          "hog_score": 0.52
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "time_seconds": 34.5,
+      "detections": [
+        {
+          "box": [
+            365,
+            152,
+            109,
+            218
+          ],
+          "hog_score": 2.166
+        },
+        {
+          "box": [
+            711,
+            175,
+            74,
+            149
+          ],
+          "hog_score": 1.64
+        },
+        {
+          "box": [
+            366,
+            312,
+            93,
+            185
+          ],
+          "hog_score": 0.566
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T04",
+        "T07"
+      ]
+    },
+    {
+      "time_seconds": 36.0,
+      "detections": [
+        {
+          "box": [
+            498,
+            176,
+            130,
+            260
+          ],
+          "hog_score": 1.581
+        }
+      ],
+      "visible_track_candidates": [
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 37.5,
+      "detections": [
+        {
+          "box": [
+            503,
+            153,
+            133,
+            266
+          ],
+          "hog_score": 2.439
+        },
+        {
+          "box": [
+            605,
+            181,
+            70,
+            140
+          ],
+          "hog_score": 0.6
+        }
+      ],
+      "visible_track_candidates": [
+        "T04",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 39.0,
+      "detections": [
+        {
+          "box": [
+            621,
+            180,
+            72,
+            144
+          ],
+          "hog_score": 1.694
+        },
+        {
+          "box": [
+            425,
+            152,
+            128,
+            256
+          ],
+          "hog_score": 1.082
+        },
+        {
+          "box": [
+            654,
+            163,
+            86,
+            172
+          ],
+          "hog_score": 0.415
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T04",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 40.5,
+      "detections": [
+        {
+          "box": [
+            607,
+            178,
+            74,
+            147
+          ],
+          "hog_score": 1.797
+        },
+        {
+          "box": [
+            208,
+            157,
+            114,
+            228
+          ],
+          "hog_score": 1.74
+        },
+        {
+          "box": [
+            340,
+            158,
+            112,
+            224
+          ],
+          "hog_score": 1.154
+        },
+        {
+          "box": [
+            685,
+            173,
+            68,
+            137
+          ],
+          "hog_score": 0.582
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T04",
+        "T06",
+        "T08"
+      ]
+    },
+    {
+      "time_seconds": 42.0,
+      "detections": [
+        {
+          "box": [
+            168,
+            147,
+            129,
+            257
+          ],
+          "hog_score": 2.896
+        },
+        {
+          "box": [
+            282,
+            149,
+            121,
+            242
+          ],
+          "hog_score": 2.703
+        },
+        {
+          "box": [
+            661,
+            166,
+            81,
+            162
+          ],
+          "hog_score": 1.355
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T06",
+        "T08"
+      ]
+    },
+    {
+      "time_seconds": 43.5,
+      "detections": [
+        {
+          "box": [
+            229,
+            158,
+            120,
+            240
+          ],
+          "hog_score": 2.122
+        },
+        {
+          "box": [
+            648,
+            164,
+            80,
+            159
+          ],
+          "hog_score": 1.331
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T06"
+      ]
+    },
+    {
+      "time_seconds": 45.0,
+      "detections": [
+        {
+          "box": [
+            268,
+            165,
+            99,
+            197
+          ],
+          "hog_score": 1.542
+        },
+        {
+          "box": [
+            632,
+            161,
+            90,
+            181
+          ],
+          "hog_score": 1.093
+        },
+        {
+          "box": [
+            314,
+            150,
+            127,
+            253
+          ],
+          "hog_score": 0.798
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T06",
+        "T08"
+      ]
+    },
+    {
+      "time_seconds": 46.5,
+      "detections": [
+        {
+          "box": [
+            317,
+            162,
+            113,
+            227
+          ],
+          "hog_score": 0.416
+        }
+      ],
+      "visible_track_candidates": [
+        "T08"
+      ]
+    },
+    {
+      "time_seconds": 48.0,
+      "detections": [
+        {
+          "box": [
+            281,
+            157,
+            115,
+            230
+          ],
+          "hog_score": 1.761
+        }
+      ],
+      "visible_track_candidates": [
+        "T01"
+      ]
+    },
+    {
+      "time_seconds": 49.5,
+      "detections": [
+        {
+          "box": [
+            168,
+            144,
+            136,
+            272
+          ],
+          "hog_score": 2.416
+        },
+        {
+          "box": [
+            654,
+            167,
+            80,
+            161
+          ],
+          "hog_score": 1.488
+        },
+        {
+          "box": [
+            598,
+            182,
+            68,
+            136
+          ],
+          "hog_score": 0.676
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T06",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 51.0,
+      "detections": [
+        {
+          "box": [
+            378,
+            156,
+            112,
+            223
+          ],
+          "hog_score": 1.251
+        },
+        {
+          "box": [
+            721,
+            169,
+            78,
+            156
+          ],
+          "hog_score": 1.069
+        },
+        {
+          "box": [
+            151,
+            144,
+            145,
+            290
+          ],
+          "hog_score": 1.018
+        },
+        {
+          "box": [
+            566,
+            185,
+            66,
+            132
+          ],
+          "hog_score": 0.622
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T06",
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 52.5,
+      "detections": [
+        {
+          "box": [
+            405,
+            180,
+            96,
+            192
+          ],
+          "hog_score": 1.976
+        },
+        {
+          "box": [
+            150,
+            150,
+            141,
+            282
+          ],
+          "hog_score": 1.639
+        },
+        {
+          "box": [
+            718,
+            164,
+            80,
+            161
+          ],
+          "hog_score": 0.691
+        },
+        {
+          "box": [
+            565,
+            183,
+            67,
+            133
+          ],
+          "hog_score": 0.62
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T06",
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 54.0,
+      "detections": [
+        {
+          "box": [
+            423,
+            164,
+            90,
+            179
+          ],
+          "hog_score": 1.481
+        },
+        {
+          "box": [
+            708,
+            167,
+            79,
+            159
+          ],
+          "hog_score": 1.249
+        },
+        {
+          "box": [
+            560,
+            188,
+            70,
+            140
+          ],
+          "hog_score": 1.173
+        },
+        {
+          "box": [
+            155,
+            144,
+            149,
+            297
+          ],
+          "hog_score": 0.968
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T06",
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 55.5,
+      "detections": [
+        {
+          "box": [
+            408,
+            157,
+            106,
+            212
+          ],
+          "hog_score": 2.421
+        },
+        {
+          "box": [
+            540,
+            179,
+            75,
+            151
+          ],
+          "hog_score": 1.644
+        },
+        {
+          "box": [
+            700,
+            167,
+            78,
+            156
+          ],
+          "hog_score": 0.813
+        }
+      ],
+      "visible_track_candidates": [
+        "T06",
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 57.0,
+      "detections": [
+        {
+          "box": [
+            394,
+            175,
+            104,
+            207
+          ],
+          "hog_score": 1.688
+        },
+        {
+          "box": [
+            669,
+            169,
+            77,
+            153
+          ],
+          "hog_score": 0.882
+        }
+      ],
+      "visible_track_candidates": [
+        "T06",
+        "T08"
+      ]
+    },
+    {
+      "time_seconds": 58.5,
+      "detections": [
+        {
+          "box": [
+            174,
+            150,
+            125,
+            250
+          ],
+          "hog_score": 2.597
+        },
+        {
+          "box": [
+            583,
+            183,
+            71,
+            142
+          ],
+          "hog_score": 1.87
+        },
+        {
+          "box": [
+            662,
+            169,
+            76,
+            152
+          ],
+          "hog_score": 1.328
+        },
+        {
+          "box": [
+            343,
+            104,
+            126,
+            251
+          ],
+          "hog_score": 0.852
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T06",
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 60.0,
+      "detections": [
+        {
+          "box": [
+            96,
+            151,
+            131,
+            262
+          ],
+          "hog_score": 2.484
+        },
+        {
+          "box": [
+            591,
+            187,
+            73,
+            145
+          ],
+          "hog_score": 0.641
+        },
+        {
+          "box": [
+            422,
+            175,
+            108,
+            216
+          ],
+          "hog_score": 0.287
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 61.5,
+      "detections": [
+        {
+          "box": [
+            478,
+            172,
+            119,
+            238
+          ],
+          "hog_score": 1.34
+        },
+        {
+          "box": [
+            639,
+            190,
+            69,
+            139
+          ],
+          "hog_score": 0.536
+        }
+      ],
+      "visible_track_candidates": [
+        "T06",
+        "T08"
+      ]
+    },
+    {
+      "time_seconds": 63.0,
+      "detections": [
+        {
+          "box": [
+            202,
+            165,
+            105,
+            210
+          ],
+          "hog_score": 2.021
+        },
+        {
+          "box": [
+            356,
+            157,
+            125,
+            251
+          ],
+          "hog_score": 1.086
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T08"
+      ]
+    },
+    {
+      "time_seconds": 64.5,
+      "detections": [
+        {
+          "box": [
+            296,
+            175,
+            99,
+            197
+          ],
+          "hog_score": 1.777
+        },
+        {
+          "box": [
+            566,
+            188,
+            72,
+            144
+          ],
+          "hog_score": 0.186
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 66.0,
+      "detections": [
+        {
+          "box": [
+            277,
+            169,
+            102,
+            204
+          ],
+          "hog_score": 1.92
+        },
+        {
+          "box": [
+            91,
+            166,
+            98,
+            196
+          ],
+          "hog_score": 1.578
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T08"
+      ]
+    },
+    {
+      "time_seconds": 67.5,
+      "detections": [
+        {
+          "box": [
+            304,
+            159,
+            120,
+            239
+          ],
+          "hog_score": 2.046
+        },
+        {
+          "box": [
+            701,
+            170,
+            74,
+            148
+          ],
+          "hog_score": 1.139
+        },
+        {
+          "box": [
+            651,
+            175,
+            67,
+            133
+          ],
+          "hog_score": 0.29
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T09",
+        "T10"
+      ]
+    },
+    {
+      "time_seconds": 69.0,
+      "detections": [
+        {
+          "box": [
+            701,
+            176,
+            76,
+            152
+          ],
+          "hog_score": 0.893
+        },
+        {
+          "box": [
+            199,
+            176,
+            92,
+            184
+          ],
+          "hog_score": 0.648
+        },
+        {
+          "box": [
+            612,
+            192,
+            70,
+            141
+          ],
+          "hog_score": 0.292
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T09",
+        "T10"
+      ]
+    },
+    {
+      "time_seconds": 70.5,
+      "detections": [
+        {
+          "box": [
+            247,
+            159,
+            112,
+            223
+          ],
+          "hog_score": 1.712
+        },
+        {
+          "box": [
+            325,
+            98,
+            171,
+            342
+          ],
+          "hog_score": 0.574
+        },
+        {
+          "box": [
+            586,
+            190,
+            103,
+            206
+          ],
+          "hog_score": 0.357
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 72.0,
+      "detections": [
+        {
+          "box": [
+            405,
+            151,
+            130,
+            261
+          ],
+          "hog_score": 1.114
+        },
+        {
+          "box": [
+            575,
+            190,
+            103,
+            207
+          ],
+          "hog_score": 0.675
+        },
+        {
+          "box": [
+            762,
+            171,
+            72,
+            143
+          ],
+          "hog_score": 0.177
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T09",
+        "T10"
+      ]
+    },
+    {
+      "time_seconds": 73.5,
+      "detections": [
+        {
+          "box": [
+            561,
+            163,
+            113,
+            226
+          ],
+          "hog_score": 3.284
+        },
+        {
+          "box": [
+            234,
+            157,
+            115,
+            230
+          ],
+          "hog_score": 0.828
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T09"
+      ]
+    },
+    {
+      "time_seconds": 75.0,
+      "detections": [
+        {
+          "box": [
+            656,
+            168,
+            77,
+            154
+          ],
+          "hog_score": 1.537
+        },
+        {
+          "box": [
+            458,
+            159,
+            106,
+            211
+          ],
+          "hog_score": 1.268
+        },
+        {
+          "box": [
+            80,
+            156,
+            106,
+            211
+          ],
+          "hog_score": 0.623
+        },
+        {
+          "box": [
+            375,
+            181,
+            69,
+            139
+          ],
+          "hog_score": 0.517
+        }
+      ],
+      "visible_track_candidates": [
+        "T01",
+        "T08",
+        "T09",
+        "T11"
+      ]
+    },
+    {
+      "time_seconds": 76.5,
+      "detections": [
+        {
+          "box": [
+            125,
+            149,
+            119,
+            238
+          ],
+          "hog_score": 1.625
+        },
+        {
+          "box": [
+            645,
+            169,
+            74,
+            147
+          ],
+          "hog_score": 0.763
+        }
+      ],
+      "visible_track_candidates": [
+        "T09",
+        "T11"
+      ]
+    },
+    {
+      "time_seconds": 78.0,
+      "detections": [
+        {
+          "box": [
+            221,
+            151,
+            131,
+            262
+          ],
+          "hog_score": 2.456
+        },
+        {
+          "box": [
+            647,
+            167,
+            79,
+            158
+          ],
+          "hog_score": 0.556
+        }
+      ],
+      "visible_track_candidates": [
+        "T09",
+        "T11"
+      ]
+    },
+    {
+      "time_seconds": 79.5,
+      "detections": [
+        {
+          "box": [
+            156,
+            142,
+            134,
+            268
+          ],
+          "hog_score": 1.612
+        },
+        {
+          "box": [
+            616,
+            181,
+            69,
+            139
+          ],
+          "hog_score": 1.064
+        },
+        {
+          "box": [
+            664,
+            169,
+            74,
+            147
+          ],
+          "hog_score": 0.977
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T09",
+        "T11"
+      ]
+    },
+    {
+      "time_seconds": 81.0,
+      "detections": [
+        {
+          "box": [
+            338,
+            139,
+            130,
+            259
+          ],
+          "hog_score": 2.788
+        },
+        {
+          "box": [
+            115,
+            148,
+            133,
+            266
+          ],
+          "hog_score": 1.893
+        },
+        {
+          "box": [
+            702,
+            167,
+            77,
+            155
+          ],
+          "hog_score": 0.983
+        },
+        {
+          "box": [
+            595,
+            182,
+            73,
+            146
+          ],
+          "hog_score": 0.322
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T09",
+        "T11",
+        "T12"
+      ]
+    },
+    {
+      "time_seconds": 82.5,
+      "detections": [
+        {
+          "box": [
+            181,
+            151,
+            137,
+            274
+          ],
+          "hog_score": 2.078
+        },
+        {
+          "box": [
+            340,
+            146,
+            113,
+            225
+          ],
+          "hog_score": 1.908
+        },
+        {
+          "box": [
+            606,
+            180,
+            71,
+            142
+          ],
+          "hog_score": 1.079
+        },
+        {
+          "box": [
+            715,
+            162,
+            84,
+            169
+          ],
+          "hog_score": 0.809
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T09",
+        "T11",
+        "T12"
+      ]
+    },
+    {
+      "time_seconds": 84.0,
+      "detections": [
+        {
+          "box": [
+            192,
+            152,
+            138,
+            276
+          ],
+          "hog_score": 1.618
+        },
+        {
+          "box": [
+            706,
+            168,
+            81,
+            162
+          ],
+          "hog_score": 0.825
+        },
+        {
+          "box": [
+            402,
+            193,
+            91,
+            182
+          ],
+          "hog_score": 0.441
+        }
+      ],
+      "visible_track_candidates": [
+        "T09",
+        "T11",
+        "T12"
+      ]
+    },
+    {
+      "time_seconds": 85.5,
+      "detections": [
+        {
+          "box": [
+            195,
+            151,
+            138,
+            275
+          ],
+          "hog_score": 1.906
+        },
+        {
+          "box": [
+            701,
+            168,
+            84,
+            168
+          ],
+          "hog_score": 0.573
+        }
+      ],
+      "visible_track_candidates": [
+        "T09",
+        "T11"
+      ]
+    },
+    {
+      "time_seconds": 87.0,
+      "detections": [
+        {
+          "box": [
+            196,
+            149,
+            142,
+            284
+          ],
+          "hog_score": 1.105
+        },
+        {
+          "box": [
+            622,
+            189,
+            71,
+            141
+          ],
+          "hog_score": 0.959
+        },
+        {
+          "box": [
+            703,
+            183,
+            71,
+            141
+          ],
+          "hog_score": 0.618
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T09",
+        "T11"
+      ]
+    },
+    {
+      "time_seconds": 88.5,
+      "detections": [
+        {
+          "box": [
+            149,
+            143,
+            135,
+            269
+          ],
+          "hog_score": 2.859
+        },
+        {
+          "box": [
+            689,
+            159,
+            90,
+            178
+          ],
+          "hog_score": 0.691
+        }
+      ],
+      "visible_track_candidates": [
+        "T09",
+        "T11"
+      ]
+    },
+    {
+      "time_seconds": 90.0,
+      "detections": [
+        {
+          "box": [
+            355,
+            189,
+            76,
+            152
+          ],
+          "hog_score": 1.351
+        },
+        {
+          "box": [
+            146,
+            154,
+            130,
+            260
+          ],
+          "hog_score": 1.23
+        },
+        {
+          "box": [
+            547,
+            188,
+            77,
+            154
+          ],
+          "hog_score": 0.549
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T11",
+        "T13"
+      ]
+    },
+    {
+      "time_seconds": 91.5,
+      "detections": [
+        {
+          "box": [
+            702,
+            168,
+            75,
+            150
+          ],
+          "hog_score": 0.255
+        },
+        {
+          "box": [
+            354,
+            183,
+            102,
+            203
+          ],
+          "hog_score": 0.206
+        },
+        {
+          "box": [
+            150,
+            161,
+            120,
+            240
+          ],
+          "hog_score": 0.123
+        }
+      ],
+      "visible_track_candidates": [
+        "T09",
+        "T11",
+        "T13"
+      ]
+    },
+    {
+      "time_seconds": 93.0,
+      "detections": [
+        {
+          "box": [
+            230,
+            155,
+            127,
+            254
+          ],
+          "hog_score": 2.765
+        },
+        {
+          "box": [
+            351,
+            128,
+            168,
+            336
+          ],
+          "hog_score": 2.194
+        },
+        {
+          "box": [
+            96,
+            163,
+            90,
+            180
+          ],
+          "hog_score": 1.241
+        }
+      ],
+      "visible_track_candidates": [
+        "T11",
+        "T13",
+        "T14"
+      ]
+    },
+    {
+      "time_seconds": 94.5,
+      "detections": [
+        {
+          "box": [
+            310,
+            178,
+            84,
+            168
+          ],
+          "hog_score": 1.341
+        },
+        {
+          "box": [
+            430,
+            148,
+            159,
+            318
+          ],
+          "hog_score": 0.941
+        },
+        {
+          "box": [
+            346,
+            207,
+            71,
+            142
+          ],
+          "hog_score": 0.75
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T13",
+        "T14"
+      ]
+    },
+    {
+      "time_seconds": 96.0,
+      "detections": [
+        {
+          "box": [
+            120,
+            155,
+            85,
+            170
+          ],
+          "hog_score": 1.624
+        }
+      ],
+      "visible_track_candidates": [
+        "T11"
+      ]
+    },
+    {
+      "time_seconds": 97.5,
+      "detections": [
+        {
+          "box": [
+            95,
+            153,
+            122,
+            245
+          ],
+          "hog_score": 2.402
+        },
+        {
+          "box": [
+            642,
+            162,
+            86,
+            172
+          ],
+          "hog_score": 0.92
+        }
+      ],
+      "visible_track_candidates": [
+        "T11",
+        "T15"
+      ]
+    },
+    {
+      "time_seconds": 99.0,
+      "detections": [
+        {
+          "box": [
+            9,
+            152,
+            103,
+            207
+          ],
+          "hog_score": 1.91
+        },
+        {
+          "box": [
+            668,
+            162,
+            85,
+            169
+          ],
+          "hog_score": 1.479
+        },
+        {
+          "box": [
+            606,
+            182,
+            71,
+            142
+          ],
+          "hog_score": 1.305
+        },
+        {
+          "box": [
+            223,
+            118,
+            188,
+            376
+          ],
+          "hog_score": 1.192
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T11",
+        "T14",
+        "T15"
+      ]
+    },
+    {
+      "time_seconds": 100.5,
+      "detections": [
+        {
+          "box": [
+            256,
+            157,
+            117,
+            233
+          ],
+          "hog_score": 2.315
+        },
+        {
+          "box": [
+            684,
+            169,
+            78,
+            156
+          ],
+          "hog_score": 0.936
+        },
+        {
+          "box": [
+            624,
+            174,
+            79,
+            158
+          ],
+          "hog_score": 0.875
+        },
+        {
+          "box": [
+            78,
+            232,
+            117,
+            234
+          ],
+          "hog_score": 0.326
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T11",
+        "T14",
+        "T15"
+      ]
+    },
+    {
+      "time_seconds": 102.0,
+      "detections": [
+        {
+          "box": [
+            226,
+            155,
+            113,
+            226
+          ],
+          "hog_score": 3.583
+        },
+        {
+          "box": [
+            626,
+            182,
+            72,
+            143
+          ],
+          "hog_score": 0.933
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14"
+      ]
+    },
+    {
+      "time_seconds": 103.5,
+      "detections": [
+        {
+          "box": [
+            333,
+            127,
+            169,
+            338
+          ],
+          "hog_score": 2.168
+        },
+        {
+          "box": [
+            655,
+            174,
+            71,
+            142
+          ],
+          "hog_score": 1.763
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14"
+      ]
+    },
+    {
+      "time_seconds": 105.0,
+      "detections": [
+        {
+          "box": [
+            255,
+            152,
+            129,
+            258
+          ],
+          "hog_score": 3.271
+        },
+        {
+          "box": [
+            425,
+            203,
+            103,
+            205
+          ],
+          "hog_score": 3.031
+        },
+        {
+          "box": [
+            649,
+            161,
+            90,
+            180
+          ],
+          "hog_score": 1.213
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 106.5,
+      "detections": [
+        {
+          "box": [
+            237,
+            156,
+            108,
+            215
+          ],
+          "hog_score": 3.584
+        },
+        {
+          "box": [
+            396,
+            153,
+            138,
+            277
+          ],
+          "hog_score": 1.919
+        },
+        {
+          "box": [
+            646,
+            163,
+            83,
+            166
+          ],
+          "hog_score": 1.538
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 108.0,
+      "detections": [
+        {
+          "box": [
+            618,
+            160,
+            86,
+            172
+          ],
+          "hog_score": 0.987
+        },
+        {
+          "box": [
+            396,
+            171,
+            125,
+            250
+          ],
+          "hog_score": 0.542
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14"
+      ]
+    },
+    {
+      "time_seconds": 109.5,
+      "detections": [
+        {
+          "box": [
+            389,
+            157,
+            132,
+            264
+          ],
+          "hog_score": 3.013
+        },
+        {
+          "box": [
+            621,
+            181,
+            70,
+            141
+          ],
+          "hog_score": 0.599
+        },
+        {
+          "box": [
+            333,
+            179,
+            84,
+            168
+          ],
+          "hog_score": 0.577
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 111.0,
+      "detections": [
+        {
+          "box": [
+            288,
+            150,
+            116,
+            231
+          ],
+          "hog_score": 2.244
+        },
+        {
+          "box": [
+            392,
+            157,
+            119,
+            237
+          ],
+          "hog_score": 1.86
+        }
+      ],
+      "visible_track_candidates": [
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 112.5,
+      "detections": [
+        {
+          "box": [
+            443,
+            169,
+            92,
+            184
+          ],
+          "hog_score": 2.958
+        },
+        {
+          "box": [
+            227,
+            153,
+            120,
+            241
+          ],
+          "hog_score": 2.695
+        },
+        {
+          "box": [
+            679,
+            167,
+            82,
+            163
+          ],
+          "hog_score": 1.571
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 114.0,
+      "detections": [
+        {
+          "box": [
+            449,
+            169,
+            96,
+            191
+          ],
+          "hog_score": 1.983
+        },
+        {
+          "box": [
+            164,
+            138,
+            144,
+            287
+          ],
+          "hog_score": 0.851
+        },
+        {
+          "box": [
+            694,
+            179,
+            73,
+            146
+          ],
+          "hog_score": 0.108
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 115.5,
+      "detections": [
+        {
+          "box": [
+            453,
+            167,
+            117,
+            234
+          ],
+          "hog_score": 2.187
+        },
+        {
+          "box": [
+            181,
+            143,
+            134,
+            268
+          ],
+          "hog_score": 2.12
+        },
+        {
+          "box": [
+            604,
+            174,
+            78,
+            156
+          ],
+          "hog_score": 1.394
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 117.0,
+      "detections": [
+        {
+          "box": [
+            233,
+            172,
+            107,
+            215
+          ],
+          "hog_score": 2.795
+        },
+        {
+          "box": [
+            424,
+            139,
+            154,
+            309
+          ],
+          "hog_score": 2.405
+        },
+        {
+          "box": [
+            604,
+            168,
+            77,
+            154
+          ],
+          "hog_score": 0.961
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 118.5,
+      "detections": [
+        {
+          "box": [
+            267,
+            168,
+            105,
+            209
+          ],
+          "hog_score": 1.406
+        },
+        {
+          "box": [
+            453,
+            156,
+            153,
+            306
+          ],
+          "hog_score": 1.139
+        },
+        {
+          "box": [
+            605,
+            175,
+            79,
+            158
+          ],
+          "hog_score": 0.724
+        },
+        {
+          "box": [
+            682,
+            186,
+            76,
+            153
+          ],
+          "hog_score": 0.262
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14",
+        "T16",
+        "T17"
+      ]
+    },
+    {
+      "time_seconds": 120.0,
+      "detections": [
+        {
+          "box": [
+            263,
+            168,
+            105,
+            211
+          ],
+          "hog_score": 2.208
+        },
+        {
+          "box": [
+            681,
+            176,
+            80,
+            160
+          ],
+          "hog_score": 0.457
+        },
+        {
+          "box": [
+            383,
+            120,
+            154,
+            308
+          ],
+          "hog_score": 0.299
+        }
+      ],
+      "visible_track_candidates": [
+        "T14",
+        "T16",
+        "T17"
+      ]
+    },
+    {
+      "time_seconds": 121.5,
+      "detections": [
+        {
+          "box": [
+            250,
+            161,
+            108,
+            216
+          ],
+          "hog_score": 1.821
+        },
+        {
+          "box": [
+            282,
+            137,
+            163,
+            326
+          ],
+          "hog_score": 1.005
+        }
+      ],
+      "visible_track_candidates": [
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 123.0,
+      "detections": [
+        {
+          "box": [
+            191,
+            164,
+            89,
+            179
+          ],
+          "hog_score": 0.675
+        },
+        {
+          "box": [
+            227,
+            185,
+            144,
+            288
+          ],
+          "hog_score": 0.651
+        },
+        {
+          "box": [
+            609,
+            177,
+            76,
+            152
+          ],
+          "hog_score": 0.62
+        }
+      ],
+      "visible_track_candidates": [
+        "T08",
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "time_seconds": 124.5,
+      "detections": [
+        {
+          "box": [
+            337,
+            135,
+            161,
+            321
+          ],
+          "hog_score": 2.132
+        },
+        {
+          "box": [
+            299,
+            170,
+            85,
+            170
+          ],
+          "hog_score": 1.332
+        },
+        {
+          "box": [
+            671,
+            165,
+            78,
+            156
+          ],
+          "hog_score": 0.627
+        }
+      ],
+      "visible_track_candidates": [
+        "T16",
+        "T17",
+        "T18"
+      ]
+    },
+    {
+      "time_seconds": 126.0,
+      "detections": [
+        {
+          "box": [
+            351,
+            145,
+            137,
+            273
+          ],
+          "hog_score": 2.482
+        },
+        {
+          "box": [
+            658,
+            163,
+            83,
+            165
+          ],
+          "hog_score": 1.21
+        }
+      ],
+      "visible_track_candidates": [
+        "T17",
+        "T18"
+      ]
+    },
+    {
+      "time_seconds": 127.5,
+      "detections": [
+        {
+          "box": [
+            644,
+            163,
+            86,
+            172
+          ],
+          "hog_score": 0.796
+        }
+      ],
+      "visible_track_candidates": [
+        "T17"
+      ]
+    },
+    {
+      "time_seconds": 129.0,
+      "detections": [
+        {
+          "box": [
+            355,
+            129,
+            151,
+            301
+          ],
+          "hog_score": 1.897
+        }
+      ],
+      "visible_track_candidates": [
+        "T18"
+      ]
+    },
+    {
+      "time_seconds": 130.5,
+      "detections": [
+        {
+          "box": [
+            650,
+            167,
+            82,
+            164
+          ],
+          "hog_score": 1.571
+        },
+        {
+          "box": [
+            269,
+            173,
+            96,
+            192
+          ],
+          "hog_score": 1.185
+        }
+      ],
+      "visible_track_candidates": [
+        "T17",
+        "T18"
+      ]
+    },
+    {
+      "time_seconds": 132.0,
+      "detections": [
+        {
+          "box": [
+            261,
+            164,
+            99,
+            198
+          ],
+          "hog_score": 1.566
+        },
+        {
+          "box": [
+            360,
+            129,
+            164,
+            327
+          ],
+          "hog_score": 1.095
+        },
+        {
+          "box": [
+            84,
+            154,
+            91,
+            181
+          ],
+          "hog_score": 0.834
+        },
+        {
+          "box": [
+            839,
+            182,
+            69,
+            138
+          ],
+          "hog_score": 0.645
+        },
+        {
+          "box": [
+            650,
+            164,
+            86,
+            171
+          ],
+          "hog_score": 0.622
+        }
+      ],
+      "visible_track_candidates": [
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ]
+    },
+    {
+      "time_seconds": 133.5,
+      "detections": [
+        {
+          "box": [
+            376,
+            162,
+            126,
+            251
+          ],
+          "hog_score": 2.562
+        },
+        {
+          "box": [
+            205,
+            165,
+            76,
+            151
+          ],
+          "hog_score": 1.303
+        },
+        {
+          "box": [
+            258,
+            168,
+            169,
+            338
+          ],
+          "hog_score": 0.37
+        }
+      ],
+      "visible_track_candidates": [
+        "T18",
+        "T19",
+        "T20"
+      ]
+    },
+    {
+      "time_seconds": 135.0,
+      "detections": [
+        {
+          "box": [
+            292,
+            168,
+            74,
+            147
+          ],
+          "hog_score": 1.992
+        },
+        {
+          "box": [
+            397,
+            139,
+            143,
+            287
+          ],
+          "hog_score": 1.881
+        },
+        {
+          "box": [
+            318,
+            158,
+            116,
+            232
+          ],
+          "hog_score": 1.728
+        }
+      ],
+      "visible_track_candidates": [
+        "T18",
+        "T19",
+        "T20"
+      ]
+    },
+    {
+      "time_seconds": 136.5,
+      "detections": [
+        {
+          "box": [
+            389,
+            139,
+            157,
+            314
+          ],
+          "hog_score": 2.889
+        },
+        {
+          "box": [
+            241,
+            154,
+            106,
+            211
+          ],
+          "hog_score": 1.438
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T20"
+      ]
+    },
+    {
+      "time_seconds": 138.0,
+      "detections": [
+        {
+          "box": [
+            135,
+            152,
+            120,
+            240
+          ],
+          "hog_score": 2.447
+        },
+        {
+          "box": [
+            430,
+            147,
+            150,
+            300
+          ],
+          "hog_score": 2.146
+        },
+        {
+          "box": [
+            607,
+            191,
+            67,
+            133
+          ],
+          "hog_score": 0.191
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T20",
+        "T22"
+      ]
+    },
+    {
+      "time_seconds": 139.5,
+      "detections": [
+        {
+          "box": [
+            206,
+            159,
+            120,
+            239
+          ],
+          "hog_score": 2.271
+        },
+        {
+          "box": [
+            629,
+            166,
+            84,
+            169
+          ],
+          "hog_score": 1.102
+        },
+        {
+          "box": [
+            500,
+            168,
+            113,
+            225
+          ],
+          "hog_score": 0.89
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T20",
+        "T22"
+      ]
+    },
+    {
+      "time_seconds": 141.0,
+      "detections": [
+        {
+          "box": [
+            636,
+            167,
+            78,
+            156
+          ],
+          "hog_score": 1.752
+        },
+        {
+          "box": [
+            231,
+            173,
+            103,
+            206
+          ],
+          "hog_score": 1.53
+        },
+        {
+          "box": [
+            786,
+            192,
+            89,
+            178
+          ],
+          "hog_score": 0.405
+        }
+      ],
+      "visible_track_candidates": [
+        "T20",
+        "T22",
+        "T23"
+      ]
+    },
+    {
+      "time_seconds": 142.5,
+      "detections": [
+        {
+          "box": [
+            240,
+            166,
+            108,
+            215
+          ],
+          "hog_score": 2.38
+        },
+        {
+          "box": [
+            637,
+            168,
+            84,
+            168
+          ],
+          "hog_score": 1.136
+        },
+        {
+          "box": [
+            371,
+            153,
+            130,
+            260
+          ],
+          "hog_score": 0.934
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T20",
+        "T22"
+      ]
+    },
+    {
+      "time_seconds": 144.0,
+      "detections": [
+        {
+          "box": [
+            87,
+            156,
+            161,
+            322
+          ],
+          "hog_score": 0.538
+        }
+      ],
+      "visible_track_candidates": [
+        "T20"
+      ]
+    },
+    {
+      "time_seconds": 145.5,
+      "detections": [
+        {
+          "box": [
+            288,
+            166,
+            89,
+            178
+          ],
+          "hog_score": 3.67
+        }
+      ],
+      "visible_track_candidates": [
+        "T19"
+      ]
+    },
+    {
+      "time_seconds": 147.0,
+      "detections": [
+        {
+          "box": [
+            386,
+            165,
+            119,
+            238
+          ],
+          "hog_score": 1.472
+        },
+        {
+          "box": [
+            358,
+            166,
+            83,
+            165
+          ],
+          "hog_score": 1.295
+        },
+        {
+          "box": [
+            332,
+            111,
+            205,
+            401
+          ],
+          "hog_score": 0.565
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T25"
+      ]
+    },
+    {
+      "time_seconds": 148.5,
+      "detections": [
+        {
+          "box": [
+            669,
+            177,
+            72,
+            143
+          ],
+          "hog_score": 0.981
+        },
+        {
+          "box": [
+            358,
+            158,
+            104,
+            208
+          ],
+          "hog_score": 0.929
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T26"
+      ]
+    },
+    {
+      "time_seconds": 150.0,
+      "detections": [
+        {
+          "box": [
+            321,
+            165,
+            101,
+            202
+          ],
+          "hog_score": 3.161
+        },
+        {
+          "box": [
+            653,
+            163,
+            81,
+            162
+          ],
+          "hog_score": 2.32
+        },
+        {
+          "box": [
+            418,
+            155,
+            127,
+            254
+          ],
+          "hog_score": 1.527
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T26"
+      ]
+    },
+    {
+      "time_seconds": 151.5,
+      "detections": [
+        {
+          "box": [
+            396,
+            151,
+            133,
+            266
+          ],
+          "hog_score": 2.195
+        },
+        {
+          "box": [
+            655,
+            166,
+            79,
+            158
+          ],
+          "hog_score": 1.838
+        },
+        {
+          "box": [
+            349,
+            160,
+            104,
+            207
+          ],
+          "hog_score": 0.905
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T26"
+      ]
+    },
+    {
+      "time_seconds": 153.0,
+      "detections": [
+        {
+          "box": [
+            408,
+            160,
+            128,
+            256
+          ],
+          "hog_score": 2.818
+        },
+        {
+          "box": [
+            654,
+            166,
+            76,
+            151
+          ],
+          "hog_score": 1.674
+        },
+        {
+          "box": [
+            264,
+            174,
+            89,
+            178
+          ],
+          "hog_score": 1.294
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T26"
+      ]
+    },
+    {
+      "time_seconds": 154.5,
+      "detections": [
+        {
+          "box": [
+            408,
+            165,
+            122,
+            244
+          ],
+          "hog_score": 2.794
+        },
+        {
+          "box": [
+            623,
+            160,
+            88,
+            175
+          ],
+          "hog_score": 0.709
+        },
+        {
+          "box": [
+            284,
+            175,
+            90,
+            180
+          ],
+          "hog_score": 0.17
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T26"
+      ]
+    },
+    {
+      "time_seconds": 156.0,
+      "detections": [
+        {
+          "box": [
+            375,
+            181,
+            69,
+            139
+          ],
+          "hog_score": 0.591
+        }
+      ],
+      "visible_track_candidates": [
+        "T24"
+      ]
+    },
+    {
+      "time_seconds": 157.5,
+      "detections": [
+        {
+          "box": [
+            389,
+            153,
+            128,
+            255
+          ],
+          "hog_score": 2.711
+        },
+        {
+          "box": [
+            505,
+            128,
+            83,
+            165
+          ],
+          "hog_score": 0.321
+        }
+      ],
+      "visible_track_candidates": [
+        "T24",
+        "T26"
+      ]
+    },
+    {
+      "time_seconds": 159.0,
+      "detections": [
+        {
+          "box": [
+            424,
+            160,
+            120,
+            240
+          ],
+          "hog_score": 2.853
+        },
+        {
+          "box": [
+            290,
+            155,
+            111,
+            222
+          ],
+          "hog_score": 2.016
+        },
+        {
+          "box": [
+            581,
+            184,
+            70,
+            140
+          ],
+          "hog_score": 1.019
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T26"
+      ]
+    },
+    {
+      "time_seconds": 160.5,
+      "detections": [
+        {
+          "box": [
+            226,
+            153,
+            118,
+            236
+          ],
+          "hog_score": 1.894
+        },
+        {
+          "box": [
+            415,
+            159,
+            113,
+            226
+          ],
+          "hog_score": 1.729
+        },
+        {
+          "box": [
+            581,
+            184,
+            67,
+            135
+          ],
+          "hog_score": 0.995
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T26"
+      ]
+    },
+    {
+      "time_seconds": 162.0,
+      "detections": [
+        {
+          "box": [
+            412,
+            150,
+            114,
+            227
+          ],
+          "hog_score": 1.679
+        },
+        {
+          "box": [
+            182,
+            154,
+            134,
+            268
+          ],
+          "hog_score": 0.813
+        },
+        {
+          "box": [
+            722,
+            164,
+            83,
+            166
+          ],
+          "hog_score": 0.786
+        },
+        {
+          "box": [
+            574,
+            183,
+            67,
+            133
+          ],
+          "hog_score": 0.347
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T26",
+        "T27"
+      ]
+    },
+    {
+      "time_seconds": 163.5,
+      "detections": [
+        {
+          "box": [
+            391,
+            155,
+            115,
+            230
+          ],
+          "hog_score": 1.476
+        },
+        {
+          "box": [
+            142,
+            162,
+            80,
+            159
+          ],
+          "hog_score": 0.89
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24"
+      ]
+    },
+    {
+      "time_seconds": 165.0,
+      "detections": [
+        {
+          "box": [
+            366,
+            179,
+            104,
+            207
+          ],
+          "hog_score": 2.455
+        },
+        {
+          "box": [
+            187,
+            177,
+            95,
+            189
+          ],
+          "hog_score": 2.316
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24"
+      ]
+    },
+    {
+      "time_seconds": 166.5,
+      "detections": [
+        {
+          "box": [
+            243,
+            164,
+            88,
+            176
+          ],
+          "hog_score": 2.028
+        },
+        {
+          "box": [
+            389,
+            158,
+            127,
+            253
+          ],
+          "hog_score": 1.133
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24"
+      ]
+    },
+    {
+      "time_seconds": 168.0,
+      "detections": [
+        {
+          "box": [
+            208,
+            158,
+            117,
+            234
+          ],
+          "hog_score": 3.317
+        },
+        {
+          "box": [
+            391,
+            131,
+            167,
+            333
+          ],
+          "hog_score": 2.447
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24"
+      ]
+    },
+    {
+      "time_seconds": 169.5,
+      "detections": [
+        {
+          "box": [
+            325,
+            157,
+            123,
+            246
+          ],
+          "hog_score": 2.478
+        },
+        {
+          "box": [
+            482,
+            142,
+            185,
+            370
+          ],
+          "hog_score": 1.518
+        }
+      ],
+      "visible_track_candidates": [
+        "T24",
+        "T28"
+      ]
+    },
+    {
+      "time_seconds": 171.0,
+      "detections": [
+        {
+          "box": [
+            143,
+            148,
+            137,
+            275
+          ],
+          "hog_score": 2.054
+        },
+        {
+          "box": [
+            652,
+            130,
+            106,
+            212
+          ],
+          "hog_score": 1.15
+        },
+        {
+          "box": [
+            716,
+            155,
+            164,
+            329
+          ],
+          "hog_score": 0.92
+        },
+        {
+          "box": [
+            293,
+            153,
+            134,
+            267
+          ],
+          "hog_score": 0.897
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T28",
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 172.5,
+      "detections": [
+        {
+          "box": [
+            717,
+            162,
+            170,
+            339
+          ],
+          "hog_score": 2.204
+        },
+        {
+          "box": [
+            809,
+            176,
+            101,
+            212
+          ],
+          "hog_score": 1.62
+        },
+        {
+          "box": [
+            198,
+            157,
+            119,
+            239
+          ],
+          "hog_score": 1.476
+        },
+        {
+          "box": [
+            295,
+            153,
+            134,
+            268
+          ],
+          "hog_score": 0.994
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T28",
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 174.0,
+      "detections": [
+        {
+          "box": [
+            813,
+            211,
+            97,
+            216
+          ],
+          "hog_score": 1.487
+        },
+        {
+          "box": [
+            198,
+            170,
+            111,
+            221
+          ],
+          "hog_score": 1.458
+        },
+        {
+          "box": [
+            652,
+            176,
+            75,
+            150
+          ],
+          "hog_score": 1.185
+        },
+        {
+          "box": [
+            360,
+            302,
+            103,
+            207
+          ],
+          "hog_score": 0.671
+        },
+        {
+          "box": [
+            360,
+            170,
+            114,
+            228
+          ],
+          "hog_score": 0.625
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T28",
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "time_seconds": 175.5,
+      "detections": [
+        {
+          "box": [
+            197,
+            157,
+            119,
+            238
+          ],
+          "hog_score": 2.765
+        },
+        {
+          "box": [
+            738,
+            167,
+            77,
+            154
+          ],
+          "hog_score": 0.997
+        },
+        {
+          "box": [
+            361,
+            229,
+            139,
+            278
+          ],
+          "hog_score": 0.285
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "time_seconds": 177.0,
+      "detections": [
+        {
+          "box": [
+            193,
+            158,
+            123,
+            246
+          ],
+          "hog_score": 2.104
+        },
+        {
+          "box": [
+            352,
+            144,
+            118,
+            237
+          ],
+          "hog_score": 0.996
+        },
+        {
+          "box": [
+            676,
+            164,
+            84,
+            167
+          ],
+          "hog_score": 0.853
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 178.5,
+      "detections": [
+        {
+          "box": [
+            717,
+            164,
+            82,
+            164
+          ],
+          "hog_score": 1.297
+        },
+        {
+          "box": [
+            356,
+            151,
+            113,
+            226
+          ],
+          "hog_score": 1.084
+        },
+        {
+          "box": [
+            217,
+            166,
+            95,
+            189
+          ],
+          "hog_score": 0.632
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 180.0,
+      "detections": [
+        {
+          "box": [
+            410,
+            144,
+            118,
+            235
+          ],
+          "hog_score": 1.957
+        },
+        {
+          "box": [
+            710,
+            167,
+            94,
+            187
+          ],
+          "hog_score": 1.049
+        }
+      ],
+      "visible_track_candidates": [
+        "T24",
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 181.5,
+      "detections": [
+        {
+          "box": [
+            436,
+            163,
+            122,
+            243
+          ],
+          "hog_score": 2.406
+        },
+        {
+          "box": [
+            189,
+            159,
+            111,
+            223
+          ],
+          "hog_score": 1.628
+        },
+        {
+          "box": [
+            622,
+            181,
+            69,
+            139
+          ],
+          "hog_score": 1.405
+        },
+        {
+          "box": [
+            713,
+            172,
+            86,
+            172
+          ],
+          "hog_score": 1.101
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29",
+        "T31"
+      ]
+    },
+    {
+      "time_seconds": 183.0,
+      "detections": [
+        {
+          "box": [
+            71,
+            149,
+            137,
+            275
+          ],
+          "hog_score": 1.937
+        },
+        {
+          "box": [
+            718,
+            181,
+            84,
+            168
+          ],
+          "hog_score": 0.956
+        },
+        {
+          "box": [
+            338,
+            149,
+            126,
+            252
+          ],
+          "hog_score": 0.528
+        },
+        {
+          "box": [
+            578,
+            180,
+            114,
+            228
+          ],
+          "hog_score": 0.42
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29",
+        "T31"
+      ]
+    },
+    {
+      "time_seconds": 184.5,
+      "detections": [
+        {
+          "box": [
+            347,
+            151,
+            115,
+            230
+          ],
+          "hog_score": 2.38
+        },
+        {
+          "box": [
+            589,
+            182,
+            68,
+            136
+          ],
+          "hog_score": 1.127
+        },
+        {
+          "box": [
+            132,
+            152,
+            114,
+            227
+          ],
+          "hog_score": 0.923
+        },
+        {
+          "box": [
+            697,
+            165,
+            81,
+            162
+          ],
+          "hog_score": 0.612
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29",
+        "T31"
+      ]
+    },
+    {
+      "time_seconds": 186.0,
+      "detections": [
+        {
+          "box": [
+            418,
+            166,
+            105,
+            210
+          ],
+          "hog_score": 2.387
+        },
+        {
+          "box": [
+            253,
+            162,
+            105,
+            210
+          ],
+          "hog_score": 1.887
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24"
+      ]
+    },
+    {
+      "time_seconds": 187.5,
+      "detections": [
+        {
+          "box": [
+            388,
+            168,
+            111,
+            222
+          ],
+          "hog_score": 2.89
+        },
+        {
+          "box": [
+            663,
+            167,
+            85,
+            170
+          ],
+          "hog_score": 2.285
+        },
+        {
+          "box": [
+            161,
+            151,
+            131,
+            261
+          ],
+          "hog_score": 2.266
+        },
+        {
+          "box": [
+            593,
+            182,
+            72,
+            143
+          ],
+          "hog_score": 1.724
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29",
+        "T31"
+      ]
+    },
+    {
+      "time_seconds": 189.0,
+      "detections": [
+        {
+          "box": [
+            394,
+            157,
+            114,
+            227
+          ],
+          "hog_score": 2.957
+        },
+        {
+          "box": [
+            126,
+            151,
+            145,
+            289
+          ],
+          "hog_score": 0.95
+        },
+        {
+          "box": [
+            716,
+            164,
+            82,
+            163
+          ],
+          "hog_score": 0.851
+        },
+        {
+          "box": [
+            337,
+            107,
+            213,
+            405
+          ],
+          "hog_score": 0.318
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29",
+        "T32"
+      ]
+    },
+    {
+      "time_seconds": 190.5,
+      "detections": [
+        {
+          "box": [
+            388,
+            150,
+            120,
+            239
+          ],
+          "hog_score": 1.973
+        },
+        {
+          "box": [
+            711,
+            168,
+            76,
+            151
+          ],
+          "hog_score": 1.409
+        },
+        {
+          "box": [
+            135,
+            156,
+            138,
+            275
+          ],
+          "hog_score": 1.076
+        },
+        {
+          "box": [
+            576,
+            185,
+            67,
+            133
+          ],
+          "hog_score": 0.673
+        },
+        {
+          "box": [
+            395,
+            327,
+            91,
+            182
+          ],
+          "hog_score": 0.344
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29",
+        "T31",
+        "T32"
+      ]
+    },
+    {
+      "time_seconds": 192.0,
+      "detections": [
+        {
+          "box": [
+            703,
+            167,
+            78,
+            156
+          ],
+          "hog_score": 0.771
+        }
+      ],
+      "visible_track_candidates": [
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 193.5,
+      "detections": [
+        {
+          "box": [
+            161,
+            151,
+            135,
+            269
+          ],
+          "hog_score": 1.768
+        },
+        {
+          "box": [
+            597,
+            181,
+            71,
+            141
+          ],
+          "hog_score": 0.407
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T31"
+      ]
+    },
+    {
+      "time_seconds": 195.0,
+      "detections": [
+        {
+          "box": [
+            739,
+            170,
+            79,
+            158
+          ],
+          "hog_score": 1.747
+        },
+        {
+          "box": [
+            330,
+            172,
+            109,
+            218
+          ],
+          "hog_score": 1.699
+        },
+        {
+          "box": [
+            192,
+            100,
+            153,
+            305
+          ],
+          "hog_score": 0.23
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 196.5,
+      "detections": [
+        {
+          "box": [
+            720,
+            186,
+            76,
+            151
+          ],
+          "hog_score": 0.694
+        }
+      ],
+      "visible_track_candidates": [
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 198.0,
+      "detections": [
+        {
+          "box": [
+            718,
+            167,
+            78,
+            155
+          ],
+          "hog_score": 1.271
+        },
+        {
+          "box": [
+            144,
+            184,
+            100,
+            199
+          ],
+          "hog_score": 1.156
+        },
+        {
+          "box": [
+            362,
+            182,
+            120,
+            239
+          ],
+          "hog_score": 0.308
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 199.5,
+      "detections": [
+        {
+          "box": [
+            315,
+            175,
+            115,
+            231
+          ],
+          "hog_score": 1.059
+        }
+      ],
+      "visible_track_candidates": [
+        "T24"
+      ]
+    },
+    {
+      "time_seconds": 201.0,
+      "detections": [
+        {
+          "box": [
+            319,
+            160,
+            111,
+            223
+          ],
+          "hog_score": 1.977
+        },
+        {
+          "box": [
+            166,
+            189,
+            95,
+            189
+          ],
+          "hog_score": 0.471
+        },
+        {
+          "box": [
+            578,
+            190,
+            103,
+            206
+          ],
+          "hog_score": 0.191
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29"
+      ]
+    },
+    {
+      "time_seconds": 202.5,
+      "detections": [
+        {
+          "box": [
+            175,
+            139,
+            134,
+            267
+          ],
+          "hog_score": 2.227
+        },
+        {
+          "box": [
+            382,
+            157,
+            116,
+            231
+          ],
+          "hog_score": 1.59
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24"
+      ]
+    },
+    {
+      "time_seconds": 204.0,
+      "detections": [
+        {
+          "box": [
+            299,
+            152,
+            120,
+            240
+          ],
+          "hog_score": 1.145
+        },
+        {
+          "box": [
+            231,
+            180,
+            122,
+            245
+          ],
+          "hog_score": 0.528
+        },
+        {
+          "box": [
+            720,
+            197,
+            75,
+            150
+          ],
+          "hog_score": 0.48
+        },
+        {
+          "box": [
+            636,
+            177,
+            76,
+            151
+          ],
+          "hog_score": 0.26
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29",
+        "T33"
+      ]
+    },
+    {
+      "time_seconds": 205.5,
+      "detections": [
+        {
+          "box": [
+            139,
+            137,
+            152,
+            303
+          ],
+          "hog_score": 2.0
+        },
+        {
+          "box": [
+            317,
+            157,
+            113,
+            226
+          ],
+          "hog_score": 1.988
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24"
+      ]
+    },
+    {
+      "time_seconds": 207.0,
+      "detections": [
+        {
+          "box": [
+            106,
+            146,
+            133,
+            267
+          ],
+          "hog_score": 3.347
+        },
+        {
+          "box": [
+            342,
+            142,
+            119,
+            238
+          ],
+          "hog_score": 2.376
+        },
+        {
+          "box": [
+            630,
+            178,
+            71,
+            143
+          ],
+          "hog_score": 0.693
+        }
+      ],
+      "visible_track_candidates": [
+        "T19",
+        "T24",
+        "T29"
+      ]
+    }
+  ],
+  "limitations": [
+    "HOG detects generic person-like shapes, not badminton players specifically.",
+    "Track IDs can switch or fragment because this baseline has no learned appearance re-identification.",
+    "The video is 30 FPS at 910x512; shuttlecock pixels are too small/fast for reliable detection here.",
+    "No shot, contact, rally, point, fault, winner, award, or coaching decisions are inferred."
+  ]
+}
