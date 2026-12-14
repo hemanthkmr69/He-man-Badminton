@@ -15,6 +15,9 @@ let recordingChunkKeys = [];
 let recordingWrites = [];
 let recordingFinalizePromise = Promise.resolve();
 let recordingMime = 'video/webm';
+let recordingCanvas = null;
+let recordingCanvasStream = null;
+let recordingAnimationFrame = null;
 let activeMatch = null;
 let lastDetailId = null;
 let courtSelectionMode = false;
@@ -214,6 +217,51 @@ function chooseMime(){
   const types=['video/mp4;codecs=h264','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
   return types.find(t=>window.MediaRecorder?.isTypeSupported?.(t))||'';
 }
+
+function stopRecordingCompositor(){
+  if(recordingAnimationFrame)cancelAnimationFrame(recordingAnimationFrame);
+  recordingAnimationFrame=null;
+  if(recordingCanvasStream){recordingCanvasStream.getTracks().forEach(t=>t.stop());recordingCanvasStream=null;}
+  recordingCanvas=null;
+}
+function makeRecordingStream(){
+  const video=$('cameraPreview');
+  if(!video.videoWidth||!video.videoHeight||!HTMLCanvasElement.prototype.captureStream)return null;
+  recordingCanvas=document.createElement('canvas');
+  recordingCanvas.width=video.videoWidth;
+  recordingCanvas.height=video.videoHeight;
+  const ctx=recordingCanvas.getContext('2d',{alpha:false});
+  const draw=()=>{
+    if(!recordingCanvas||!ctx)return;
+    const w=recordingCanvas.width,h=recordingCanvas.height;
+    ctx.drawImage(video,0,0,w,h);
+    const scale=w/1280;
+    const pad=Math.max(14,Math.round(22*scale));
+    const boxW=Math.min(w-pad*2,Math.round(610*scale));
+    const boxH=Math.round(104*scale);
+    const x=(w-boxW)/2,y=pad;
+    ctx.fillStyle='rgba(5,10,20,0.78)';
+    ctx.beginPath();
+    const radius=Math.round(14*scale);
+    if(ctx.roundRect)ctx.roundRect(x,y,boxW,boxH,radius);else ctx.rect(x,y,boxW,boxH);
+    ctx.fill();
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font=`700 ${Math.round(19*scale)}px Arial`;
+    ctx.fillStyle='#39edf0';ctx.fillText('TEAM A',x+boxW*.25,y+boxH*.25);
+    ctx.fillStyle='#ffad65';ctx.fillText('TEAM B',x+boxW*.75,y+boxH*.25);
+    ctx.font=`700 ${Math.round(36*scale)}px Arial`;
+    ctx.fillStyle='#ffffff';
+    ctx.fillText(String(activeMatch?.scoreA??0),x+boxW*.25,y+boxH*.68);
+    ctx.fillText(String(activeMatch?.scoreB??0),x+boxW*.75,y+boxH*.68);
+    ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=Math.max(1,scale);
+    ctx.beginPath();ctx.moveTo(x+boxW/2,y+boxH*.15);ctx.lineTo(x+boxW/2,y+boxH*.85);ctx.stroke();
+    recordingAnimationFrame=requestAnimationFrame(draw);
+  };
+  draw();
+  recordingCanvasStream=recordingCanvas.captureStream(60);
+  return recordingCanvasStream;
+}
+
 async function startRecording(){
   if(!cameraStream){const ok=await requestCamera();if(!ok)return;}
   if(!window.MediaRecorder){toast('This browser does not support local video recording.');return;}
@@ -221,7 +269,10 @@ async function startRecording(){
     const chosenMime=chooseMime();
     const recorderOptions={videoBitsPerSecond:activeMatch.camera?.width>=3840?25000000:12000000};
     if(chosenMime)recorderOptions.mimeType=chosenMime;
-    const recorder=new MediaRecorder(cameraStream,recorderOptions);
+    const composedStream=makeRecordingStream();
+    const sourceStream=composedStream||cameraStream;
+    if(!composedStream)toast('Recording camera video. This browser cannot burn the live score into the video.');
+    const recorder=new MediaRecorder(sourceStream,recorderOptions);
     recordingMime=recorder.mimeType||chosenMime||'video/webm';
     mediaRecorder=recorder;recordingChunkKeys=[];
     recorder.ondataavailable=e=>{if(e.data&&e.data.size){const key=`video:${activeMatch.id}:${recordingChunkKeys.length}`;recordingChunkKeys.push(key);const write=storeBlob(key,e.data).catch(err=>{console.error(err);toast('Storage is full. Stop and export this match video.');});recordingWrites.push(write);}};
@@ -240,10 +291,11 @@ async function finalizeRecording(){
   activeMatch.videoChunks=[...recordingChunkKeys];activeMatch.videoMime=recordingMime;activeMatch.recordedAt=Date.now();
   await saveApp();
   $('recordBtn').disabled=false;$('stopRecordBtn').disabled=true;$('recordBadge').textContent='● SAVED LOCALLY';$('recordBadge').classList.remove('recording');$('cameraModeLabel').textContent='RECORDING SAVED';
+  stopRecordingCompositor();
   if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
-  toast('Match video saved to this device.');
+  toast('Match video with score saved on this device. Open the match and choose SHARE VIDEO to save or share it.');
 }
-function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=='inactive'){mediaRecorder.stop();mediaRecorder=null;}else if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}}
+function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=='inactive'){mediaRecorder.stop();mediaRecorder=null;}else{stopRecordingCompositor();if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}}}
 async function addPoint(team){
   const m=activeMatch;if(!m)return;
   if(team==='A')m.scoreA++;else m.scoreB++;
@@ -264,6 +316,7 @@ async function finishMatch(){
     rec.stop();await stopped;await recordingFinalizePromise;
   }else{
     await recordingFinalizePromise;
+    stopRecordingCompositor();
     if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
   }
   activeMatch.status='completed';activeMatch.finishedAt=Date.now();await saveApp();
