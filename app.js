@@ -6,16 +6,6 @@ let app = { owner: { name: '', photoKey: '' }, players: [], matches: [], activeM
 let currentView = 'home';
 let draftFormat = 'doubles';
 let draftScoreTarget = 21;
-function setDraftScoreTarget(target){
-  draftScoreTarget = Number(target) === 15 ? 15 : 21;
-  document.querySelectorAll('#scoreTargetSwitch [data-target]').forEach(button=>{
-    const selected = Number(button.dataset.target) === draftScoreTarget;
-    button.classList.toggle('selected', selected);
-    button.setAttribute('aria-pressed', selected ? 'true' : 'false');
-  });
-  const help = $('scoreTargetHelp');
-  if(help) help.textContent = `Selected: ${draftScoreTarget} points per game.`;
-}
 let draftPhotos = { A: [], B: [] };
 let matchSelfPhotoKey = '';
 let cameraStream = null;
@@ -129,7 +119,6 @@ async function renderProfile(){
   await renderRecorder();
 }
 function beginSetup(){
-  setDraftScoreTarget(draftScoreTarget);
   matchSelfPhotoKey='';
   if($('matchSelfPhotoInput'))$('matchSelfPhotoInput').value='';
   if($('matchCheckinAvatar'))$('matchCheckinAvatar').textContent='＋';
@@ -228,10 +217,12 @@ function wireCourtSelector(){
 async function requestCamera(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera access requires HTTPS and a supported browser.');return false;}
   if(cameraStream) return true;
+  // Default recording preference: request 4K/60 first, then fall back only
+  // when the device/browser cannot provide that capture mode.
   const modes=[
-    {label:'4K · 60 FPS',w:3840,h:2160,bitrate:25000000},
-    {label:'1080P · 60 FPS',w:1920,h:1080,bitrate:12000000},
-    {label:'720P · 60 FPS',w:1280,h:720,bitrate:8000000}
+    {label:'4K · 60 FPS (DEFAULT)',w:3840,h:2160,bitrate:25000000},
+    {label:'1080P · 60 FPS (FALLBACK)',w:1920,h:1080,bitrate:12000000},
+    {label:'720P · 60 FPS (FALLBACK)',w:1280,h:720,bitrate:8000000}
   ];
   let lastError;
   for(const mode of modes){
@@ -242,7 +233,7 @@ async function requestCamera(){
       if(settings.width && settings.width<mode.w*0.9){stream.getTracks().forEach(t=>t.stop());lastError=new Error(`This camera did not meet the ${mode.w} px width request.`);continue;}
       cameraStream=stream;$('cameraPreview').srcObject=stream;$('cameraPreview').play().catch(()=>{});$('cameraPlaceholder').style.display='none';$('cameraWrap')?.classList.add('active');drawCourtRegion();
       const w=settings.width||mode.w,h=settings.height||mode.h,fpsLabel=Number.isFinite(settings.frameRate)?`${Math.round(settings.frameRate)} FPS`:'60 FPS REQUESTED';
-      $('qualityStatus').textContent=`${w}×${h} · ${fpsLabel}`;$('cameraModeLabel').textContent=`${mode.label} REQUESTED`;
+      $('qualityStatus').textContent=`${w}×${h} · ${fpsLabel} · ${w>=3840?'4K DEFAULT':'FALLBACK'}`;$('cameraModeLabel').textContent=`${w>=3840?'4K':w>=1920?'1080P':'720P'} · ${fpsLabel}`;
       activeMatch.quality=`${w}x${h} @ ${fpsLabel}`;activeMatch.camera={width:w,height:h,fps:Number.isFinite(settings.frameRate)?Math.round(settings.frameRate):null};await saveApp();
       toast(`Camera connected: ${w}×${h} · ${fpsLabel}`);return true;
     }catch(err){lastError=err;}
@@ -325,7 +316,7 @@ async function finalizeRecording(){
   await Promise.all(recordingWrites);
   clearInterval(recordingTimer);recordingTimer=null;
   if(!activeMatch)return;
-  activeMatch.videoChunks=[...recordingChunkKeys];activeMatch.videoMime=recordingMime;activeMatch.recordedAt=Date.now();
+  activeMatch.videoChunks=[...recordingChunkKeys];activeMatch.videoMime=recordingMime;activeMatch.recordedAt=Date.now();activeMatch.recordedDurationSeconds=Math.max(1,Math.floor((Date.now()-recordingStartedAt)/1000));
   await saveApp();
   $('recordBtn').disabled=false;$('stopRecordBtn').disabled=true;$('recordBadge').textContent='● SAVED LOCALLY';$('recordBadge').classList.remove('recording');$('cameraModeLabel').textContent='RECORDING SAVED';
   stopRecordingCompositor();
@@ -385,13 +376,145 @@ async function finishMatch(){
   const missing=[...activeMatch.teamA,...activeMatch.teamB].filter(p=>!app.players.find(x=>x.id===p.id)?.photoKey).length;
   const done=activeMatch;activeMatch=null;app.activeMatchId=null;await saveApp();
   toast(missing?`${missing} player photo(s) can be added in Players.`:'Match saved to your local history.');
-  openMatchDetail(done.id);
+  await openMatchDetail(done.id);
+  if(done.videoChunks?.length){
+    generateHighlightVideo(done.id).catch(err=>{
+      console.error('Highlight generation failed:',err);
+      toast('Could not create highlights automatically. You can try again from the match page.');
+    });
+  }
 }
 async function getVideoBlob(m){
   const chunks=[];
   for(const key of (m.videoChunks||[])){const row=await dbGet('blobs',key);if(row?.blob)chunks.push(row.blob);}
   return chunks.length?new Blob(chunks,{type:m.videoMime||chunks[0].type||'video/webm'}):null;
 }
+
+function buildHighlightSegments(m){
+  const duration=Math.max(1,Number(m.recordedDurationSeconds)||0);
+  const candidates=[];
+  (m.highlights||[]).forEach(h=>{
+    if(Number.isFinite(h.seconds))candidates.push({at:h.seconds,priority:h.type==='best-rally'?3:2,label:h.type==='best-rally'?'Best rally':'Marked moment'});
+  });
+  (m.points||[]).forEach(p=>{
+    if(Number.isFinite(p.at))candidates.push({at:p.at,priority:1,label:`Team ${p.team} point`});
+  });
+  candidates.sort((a,b)=>b.priority-a.priority||a.at-b.at);
+  const chosen=[];
+  for(const item of candidates){
+    if(item.at<0||item.at>duration)continue;
+    if(chosen.some(x=>Math.abs(x.at-item.at)<9))continue;
+    const start=Math.max(0,Math.min(duration-12,item.at-(item.priority===3?5:9)));
+    const end=Math.min(duration,start+12);
+    if(end-start<3)continue;
+    chosen.push({...item,start,end});
+    if(chosen.length>=10)break;
+  }
+  return chosen.sort((a,b)=>a.start-b.start);
+}
+function waitForVideoEvent(video,eventName,timeoutMs=12000){
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{cleanup();reject(new Error(`Video ${eventName} timed out`));},timeoutMs);
+    const ok=()=>{cleanup();resolve();};
+    const bad=()=>{cleanup();reject(new Error('Could not read the recorded match video.'));};
+    function cleanup(){clearTimeout(timer);video.removeEventListener(eventName,ok);video.removeEventListener('error',bad);}
+    video.addEventListener(eventName,ok,{once:true});video.addEventListener('error',bad,{once:true});
+  });
+}
+async function generateHighlightVideo(id){
+  const m=app.matches.find(x=>x.id===id);if(!m)return;
+  if(m.highlightVideoKey){toast('Highlights are already saved for this match.');return;}
+  const segments=buildHighlightSegments(m);
+  const status=$('highlightStatus');
+  const createBtn=$('createHighlightsBtn');
+  if(!segments.length){
+    if(status)status.textContent='No timed rally or point markers are available. Mark best rallies during the match to create a highlight video.';
+    return;
+  }
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
+    if(status)status.textContent='This browser cannot export a combined highlight video. The timed rally markers are still saved.';
+    return;
+  }
+  if(createBtn)createBtn.disabled=true;
+  if(status)status.textContent=`Preparing ${segments.length} clips…`;
+  let sourceUrl='';
+  let canvasStream=null;
+  let recorder=null;
+  try{
+    const sourceBlob=await getVideoBlob(m);
+    if(!sourceBlob)throw new Error('The original match video is missing.');
+    const video=document.createElement('video');
+    video.muted=true;video.playsInline=true;video.preload='auto';
+    sourceUrl=URL.createObjectURL(sourceBlob);video.src=sourceUrl;
+    await waitForVideoEvent(video,'loadedmetadata',20000);
+    if(!Number.isFinite(video.duration)||video.duration<=0)throw new Error('The match video duration could not be read.');
+    const width=Math.min(1280,video.videoWidth||1280);
+    const height=Math.max(1,Math.round(width*(video.videoHeight||720)/(video.videoWidth||1280)));
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext('2d',{alpha:false});
+    const draw=()=>{if(!video.paused&&!video.ended){try{ctx.drawImage(video,0,0,width,height);}catch(e){}requestAnimationFrame(draw);}};
+    canvasStream=canvas.captureStream(24);
+    const mime=chooseMime();
+    recorder=new MediaRecorder(canvasStream,mime?{mimeType:mime,videoBitsPerSecond:4500000}:{videoBitsPerSecond:4500000});
+    const parts=[];
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data);};
+    const stopped=new Promise((resolve,reject)=>{recorder.addEventListener('stop',resolve,{once:true});recorder.addEventListener('error',()=>reject(new Error('Highlight video encoder failed.')),{once:true});});
+    recorder.start(1000);
+    for(let i=0;i<segments.length;i++){
+      const seg=segments[i];
+      if(status)status.textContent=`Creating highlight ${i+1} of ${segments.length}…`;
+      video.pause();
+      if(Math.abs(video.currentTime-seg.start)>0.05){
+        const seeked=waitForVideoEvent(video,'seeked',12000);
+        video.currentTime=seg.start;
+        await seeked;
+      }
+      ctx.drawImage(video,0,0,width,height);
+      await video.play();
+      draw();
+      const clipDone=new Promise((resolve,reject)=>{
+        const check=()=>{
+          if(video.currentTime>=seg.end||video.ended){video.pause();resolve();return;}
+          if(video.error){reject(new Error('A match clip could not be decoded.'));return;}
+          requestAnimationFrame(check);
+        };
+        requestAnimationFrame(check);
+      });
+      await clipDone;
+    }
+    recorder.stop();
+    await stopped;
+    const outputMime=recorder.mimeType||mime||parts[0]?.type||'video/webm';
+    const output=new Blob(parts,{type:outputMime});
+    if(!output.size)throw new Error('The highlight file was empty.');
+    const key=`highlight:${id}`;
+    await storeBlob(key,output);
+    m.highlightVideoKey=key;m.highlightVideoMime=outputMime;
+    m.highlightDurationSeconds=Math.round(segments.reduce((sum,s)=>sum+s.end-s.start,0));
+    m.highlightClipCount=segments.length;
+    await saveApp();
+    if(status)status.textContent=`Highlights ready: ${fmtTime(m.highlightDurationSeconds)} · ${segments.length} clips.`;
+    toast('Your match highlights are ready.');
+    await openMatchDetail(id);
+  }catch(err){
+    console.error(err);
+    if(status)status.textContent=`Highlight export failed: ${err.message}. Your original match video is safe; tap Create Highlights to retry.`;
+    if(createBtn)createBtn.disabled=false;
+  }finally{
+    if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch(e){}}
+    if(canvasStream)canvasStream.getTracks().forEach(t=>t.stop());
+    if(sourceUrl)URL.revokeObjectURL(sourceUrl);
+  }
+}
+async function shareHighlights(id){
+  const m=app.matches.find(x=>x.id===id);if(!m?.highlightVideoKey){toast('Create the highlights first.');return;}
+  const row=await dbGet('blobs',m.highlightVideoKey);
+  if(!row?.blob){toast('The highlight video is not available on this device.');return;}
+  const ext=(m.highlightVideoMime||row.blob.type||'video/webm').includes('mp4')?'mp4':'webm';
+  const file=new File([row.blob],`he-man-${id.slice(0,8)}-highlights.${ext}`,{type:m.highlightVideoMime||row.blob.type});
+  await shareFile(file,'He-man match highlights',`${m.name} · ${m.highlightClipCount||0} clips`);
+}
+
 async function shareFile(file,title,text){
   try{
     if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title,text});return;}
@@ -410,6 +533,7 @@ async function deleteMatch(id){
   if(m.id===app.activeMatchId||m.status==='in-progress'){toast('Finish the match before deleting it.');return;}
   if(!window.confirm(`Delete "${m.name}" and its saved video permanently from this device?`))return;
   for(const key of (m.videoChunks||[])){await dbDelete('blobs',key);}
+  if(m.highlightVideoKey)await dbDelete('blobs',m.highlightVideoKey);
   if(m.recorderCheckinPhotoKey)await dbDelete('blobs',m.recorderCheckinPhotoKey);
   app.matches=app.matches.filter(x=>x.id!==id);await saveApp();
   toast('Match and its saved video deleted from this device.');showView('matches');
@@ -422,10 +546,14 @@ async function openMatchDetail(id){
   const points=(m.points||[]).map((p,i)=>`<div class="event-row"><span>Point ${i+1} · Team ${p.team}</span><small>${p.at===null?'Manual score':fmtTime(p.at)}</small></div>`).join('')||'<p class="tiny-note">No point events logged.</p>';
   $('matchDetailContent').innerHTML=`<div class="detail-hero"><div class="eyebrow">${m.status.toUpperCase()} / ${m.mode.toUpperCase()}</div><h1>${esc(m.name)}</h1><p>${formatDate(m.createdAt)}</p><div class="detail-score"><div><small class="team-color cyan">TEAM A</small><br/><b>${esc(a)}</b></div><strong>${m.scoreA} : ${m.scoreB}</strong><div style="text-align:right"><small class="team-color orange">TEAM B</small><br/><b>${esc(b)}</b></div></div></div>
   <div class="detail-grid"><div class="detail-metric"><b>${m.points?.length||0}</b><small>POINTS LOGGED</small></div><div class="detail-metric"><b>${m.highlights?.length||0}</b><small>HIGHLIGHT MARKERS</small></div><div class="detail-metric"><b>${m.quality||'—'}</b><small>CAPTURE QUALITY</small></div><div class="detail-metric"><b>${m.courtRegion?.mode==='single-court-full-view'?'FULL VIEW':m.courtRegion?'CUSTOM':'NOT SET'}</b><small>TARGET COURT</small></div><div class="detail-metric"><b>${m.videoChunks?.length?'SAVED':'NO VIDEO'}</b><small>LOCAL RECORDING</small></div></div>
+  <div class="panel" style="margin-top:13px"><h3>Match highlights</h3><p class="tiny-note" id="highlightStatus">${m.highlightVideoKey?`Highlights saved · ${m.highlightClipCount||0} clips · ${fmtTime(m.highlightDurationSeconds||0)}`:'He-man selects short clips around your Best Rally, Moment and point markers. Aim for 1–2 minutes total.'}</p><div class="camera-controls"><button class="primary-btn" id="createHighlightsBtn" ${m.videoChunks?.length?'':'disabled'}>${m.highlightVideoKey?'HIGHLIGHTS READY':'CREATE 1–2 MIN HIGHLIGHTS'}</button><button class="outline-btn" id="shareHighlightsBtn" ${m.highlightVideoKey?'':'disabled'}>SHARE HIGHLIGHTS</button></div><div id="highlightPreviewSlot"></div></div>
   <div class="panel" style="margin-top:13px"><h3>Share match</h3><p class="tiny-note">Share the locally saved video or a match report with your phone's sharing options.</p><div class="camera-controls"><button class="primary-btn" id="shareVideoBtn" ${m.videoChunks?.length?'':'disabled'}>SHARE VIDEO</button><button class="outline-btn" id="shareReportBtn">SHARE REPORT</button></div><button class="heman-delete-btn" id="deleteMatchBtn">DELETE THIS MATCH</button><div id="videoPreviewSlot"></div></div>
   <div class="panel"><h3>Best rallies & moments</h3><div style="margin-top:10px">${markers}</div></div><div class="panel"><h3>Point log</h3><div style="margin-top:10px">${points}</div></div>
   <div class="notice-card"><span class="notice-icon">✦</span><div><b>AI awards and tactical breakdown — coming module</b><p>Best player, best rally ranking, mind-game analysis, shot technique detection, live commentary and automatic clip extraction require the badminton vision models. This report does not fabricate those results.</p></div></div>`;
   $('shareVideoBtn')?.addEventListener('click',()=>shareVideo(id));$('shareReportBtn')?.addEventListener('click',()=>shareReport(id));$('deleteMatchBtn')?.addEventListener('click',()=>deleteMatch(id));
+  $('createHighlightsBtn')?.addEventListener('click',()=>generateHighlightVideo(id));
+  $('shareHighlightsBtn')?.addEventListener('click',()=>shareHighlights(id));
+  if(m.highlightVideoKey){const row=await dbGet('blobs',m.highlightVideoKey);if(row?.blob){const hurl=URL.createObjectURL(row.blob);$('highlightPreviewSlot').innerHTML=`<video controls playsinline style="width:100%;border-radius:11px;margin-top:12px;background:#000" src="${hurl}"></video>`;}}
   if(m.videoChunks?.length){const blob=await getVideoBlob(m);if(blob){const url=URL.createObjectURL(blob);$('videoPreviewSlot').innerHTML=`<video controls playsinline style="width:100%;border-radius:11px;margin-top:12px;background:#000" src="${url}"></video>`;}}
   showView('detail');
 }
@@ -443,7 +571,7 @@ function wire(){
   });
   $('heroStartBtn').onclick=beginSetup;$('profileTopBtn').onclick=()=>showView('profile');$('editProfileBtn').onclick=()=>showView('profile');
   $('formatSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-format]');if(!b)return;draftFormat=b.dataset.format;document.querySelectorAll('[data-format]').forEach(x=>x.classList.toggle('selected',x===b));draftPhotos={A:[],B:[]};renderTeamFields();});
-  $('scoreTargetSwitch')?.addEventListener('click',e=>{const b=e.target.closest('[data-target]');if(!b)return;setDraftScoreTarget(b.dataset.target);});
+  $('scoreTargetSwitch')?.addEventListener('click',e=>{const b=e.target.closest('[data-target]');if(!b)return;draftScoreTarget=Number(b.dataset.target)===15?15:21;document.querySelectorAll('#scoreTargetSwitch [data-target]').forEach(x=>x.classList.toggle('selected',x===b));});
   $('createMatchBtn').onclick=createMatch;
   $('matchSelfPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;matchSelfPhotoKey=`checkin-photo-${uid()}`;await handlePhotoInput(f,matchSelfPhotoKey);const url=await blobUrl(matchSelfPhotoKey);$('matchCheckinAvatar').innerHTML=url?`<img src="${url}" alt="Match-day photo"/>`:'+';$('matchPhotoLabel').textContent='Match-day photo saved on this device.';toast('Match-day photo added.');});
   $('ownerPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;app.owner.photoKey='owner-photo';await handlePhotoInput(f,app.owner.photoKey);await saveApp();await renderProfile();toast('Recorder photo saved on this device.');});
