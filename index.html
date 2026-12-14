@@ -58,8 +58,12 @@
         </div>
 
         <div class="panel score-format-panel">
-          <div class="panel-title"><span class="step-number">03</span><div><h3>Points per game</h3><p>Choose the scoring target before the first serve.</p></div></div>
-          <div class="segmented" id="scoreTargetSwitch"><button type="button" class="selected" data-target="21">21 POINTS</button><button type="button" data-target="15">15 POINTS</button></div>
+          <div class="panel-title"><span class="step-number">03</span><div><h3>Points per game</h3><p>Select the winning score before starting the match.</p></div></div>
+          <div class="segmented score-target-switch" id="scoreTargetSwitch" role="group" aria-label="Points per game">
+            <button type="button" class="selected" data-target="21" aria-pressed="true">21 POINTS</button>
+            <button type="button" data-target="15" aria-pressed="false">15 POINTS</button>
+          </div>
+          <p class="score-target-help" id="scoreTargetHelp">Selected: 21 points per game. Standard badminton scoring.</p>
         </div>
 
         <div class="panel team-panel team-a">

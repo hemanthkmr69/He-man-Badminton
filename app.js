@@ -6,6 +6,16 @@ let app = { owner: { name: '', photoKey: '' }, players: [], matches: [], activeM
 let currentView = 'home';
 let draftFormat = 'doubles';
 let draftScoreTarget = 21;
+function setDraftScoreTarget(target){
+  draftScoreTarget = Number(target) === 15 ? 15 : 21;
+  document.querySelectorAll('#scoreTargetSwitch [data-target]').forEach(button=>{
+    const selected = Number(button.dataset.target) === draftScoreTarget;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+  });
+  const help = $('scoreTargetHelp');
+  if(help) help.textContent = `Selected: ${draftScoreTarget} points per game.`;
+}
 let draftPhotos = { A: [], B: [] };
 let matchSelfPhotoKey = '';
 let cameraStream = null;
@@ -119,6 +129,7 @@ async function renderProfile(){
   await renderRecorder();
 }
 function beginSetup(){
+  setDraftScoreTarget(draftScoreTarget);
   matchSelfPhotoKey='';
   if($('matchSelfPhotoInput'))$('matchSelfPhotoInput').value='';
   if($('matchCheckinAvatar'))$('matchCheckinAvatar').textContent='＋';
@@ -432,7 +443,7 @@ function wire(){
   });
   $('heroStartBtn').onclick=beginSetup;$('profileTopBtn').onclick=()=>showView('profile');$('editProfileBtn').onclick=()=>showView('profile');
   $('formatSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-format]');if(!b)return;draftFormat=b.dataset.format;document.querySelectorAll('[data-format]').forEach(x=>x.classList.toggle('selected',x===b));draftPhotos={A:[],B:[]};renderTeamFields();});
-  $('scoreTargetSwitch')?.addEventListener('click',e=>{const b=e.target.closest('[data-target]');if(!b)return;draftScoreTarget=Number(b.dataset.target)===15?15:21;document.querySelectorAll('#scoreTargetSwitch [data-target]').forEach(x=>x.classList.toggle('selected',x===b));});
+  $('scoreTargetSwitch')?.addEventListener('click',e=>{const b=e.target.closest('[data-target]');if(!b)return;setDraftScoreTarget(b.dataset.target);});
   $('createMatchBtn').onclick=createMatch;
   $('matchSelfPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;matchSelfPhotoKey=`checkin-photo-${uid()}`;await handlePhotoInput(f,matchSelfPhotoKey);const url=await blobUrl(matchSelfPhotoKey);$('matchCheckinAvatar').innerHTML=url?`<img src="${url}" alt="Match-day photo"/>`:'+';$('matchPhotoLabel').textContent='Match-day photo saved on this device.';toast('Match-day photo added.');});
   $('ownerPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;app.owner.photoKey='owner-photo';await handlePhotoInput(f,app.owner.photoKey);await saveApp();await renderProfile();toast('Recorder photo saved on this device.');});
