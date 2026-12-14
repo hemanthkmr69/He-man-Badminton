@@ -5,6 +5,7 @@ let db;
 let app = { owner: { name: '', photoKey: '' }, players: [], matches: [], activeMatchId: null };
 let currentView = 'home';
 let draftFormat = 'doubles';
+let draftScoreTarget = 21;
 let draftPhotos = { A: [], B: [] };
 let matchSelfPhotoKey = '';
 let cameraStream = null;
@@ -73,6 +74,7 @@ function addLandscapeControl(){
 
 function showView(view){
   currentView=view;
+  document.body.classList.toggle('heman-live-mode',view==='live');
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${view}`));
   document.querySelectorAll('.nav-item').forEach(v=>v.classList.toggle('active',v.dataset.nav===view));
   if(view==='home') renderHome();
@@ -80,6 +82,7 @@ function showView(view){
   if(view==='players') renderPlayers();
   if(view==='profile') renderProfile();
   if(view==='setup') renderTeamFields();
+  if(view==='live') updateLiveGameLabel();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function photoAvatar(url, name, cls='avatar') {return `<div class="${cls}">${url?`<img src="${url}" alt="${esc(name)}"/>`:esc((name||'?').trim().slice(0,1).toUpperCase()||'?')}</div>`;}
@@ -156,9 +159,9 @@ async function createMatch(){
   const teamA=teams.A.map(p=>ensurePlayerProfile(p.name,p.photoKey));
   const teamB=teams.B.map(p=>ensurePlayerProfile(p.name,p.photoKey));
   const now=Date.now();
-  const m={id:uid(),name:$('matchLabel').value.trim()||`${teamA.map(p=>p.name).join(' & ')} vs ${teamB.map(p=>p.name).join(' & ')}`,createdAt:now,mode:draftFormat,teamA,teamB,scoreA:0,scoreB:0,points:[],highlights:[],status:'in-progress',recorderCheckinPhotoKey:matchSelfPhotoKey,videoChunks:[],videoMime:'',quality:'',camera:{},courtRegion:{x:0,y:0,width:1,height:1,mode:'single-court-full-view',selectedAt:now},finishedAt:null};
+  const m={id:uid(),name:$('matchLabel').value.trim()||`${teamA.map(p=>p.name).join(' & ')} vs ${teamB.map(p=>p.name).join(' & ')}`,createdAt:now,mode:draftFormat,teamA,teamB,scoreA:0,scoreB:0,gameTarget:draftScoreTarget,gamesA:0,gamesB:0,gameNumber:1,gameScores:[],points:[],highlights:[],status:'in-progress',recorderCheckinPhotoKey:matchSelfPhotoKey,videoChunks:[],videoMime:'',quality:'',camera:{},courtRegion:{x:0,y:0,width:1,height:1,mode:'single-court-full-view',selectedAt:now},finishedAt:null};
   app.matches.push(m);app.activeMatchId=m.id;activeMatch=m;
-  await saveApp();$('liveMatchName').textContent=m.name;$('liveTeamA').textContent=teamA.map(x=>x.name).join(' / ');$('liveTeamB').textContent=teamB.map(x=>x.name).join(' / ');$('scoreA').textContent='0';$('scoreB').textContent='0';
+  await saveApp();$('liveMatchName').textContent=m.name;$('liveTeamA').textContent=teamA.map(x=>x.name).join(' / ');$('liveTeamB').textContent=teamB.map(x=>x.name).join(' / ');$('scoreA').textContent='0';$('scoreB').textContent='0';updateLiveGameLabel();
   $('cameraPlaceholder').style.display='flex';$('cameraWrap')?.classList.remove('active','selecting-court');$('cameraPreview').srcObject=null;courtSelectionMode=false;courtDragStart=null;courtDraftRect=null;drawCourtRegion();updateCourtSelectionUI();$('recordBadge').textContent='● READY';$('recordBadge').classList.remove('recording');$('qualityStatus').textContent='Not connected';$('cameraModeLabel').textContent='CAMERA NOT STARTED';$('recordBtn').disabled=false;$('stopRecordBtn').disabled=true;
   recordingChunkKeys=[];addLandscapeControl();showView('live');
 }
@@ -319,11 +322,36 @@ async function finalizeRecording(){
   toast('Match video with score saved on this device. Open the match and choose SHARE VIDEO to save or share it.');
 }
 function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=='inactive'){mediaRecorder.stop();mediaRecorder=null;}else{stopRecordingCompositor();if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}}}
+async function updateLiveGameLabel(){
+  let label=$('liveGameLabel');
+  if(!label){
+    label=document.createElement('div');label.id='liveGameLabel';
+    label.style.cssText='text-align:center;color:#91a0b8;font:10px ui-monospace,monospace;margin:7px 0';
+    document.querySelector('#view-live .scoreboard')?.insertAdjacentElement('afterend',label);
+  }
+  if(activeMatch)label.textContent=`GAME ${activeMatch.gameNumber||1} · FIRST TO ${activeMatch.gameTarget||21} · GAMES ${activeMatch.gamesA||0} – ${activeMatch.gamesB||0}`;
+}
 async function addPoint(team){
-  const m=activeMatch;if(!m)return;
+  const m=activeMatch;if(!m||m.status!=='in-progress')return;
   if(team==='A')m.scoreA++;else m.scoreB++;
-  m.points.push({id:uid(),team,at:mediaRecorder&&mediaRecorder.state==='recording'?Math.floor((Date.now()-recordingStartedAt)/1000):null,createdAt:Date.now()});
-  $('scoreA').textContent=m.scoreA;$('scoreB').textContent=m.scoreB;await saveApp();toast(`Point added to Team ${team}.`);
+  m.points.push({id:uid(),team,at:mediaRecorder&&mediaRecorder.state==='recording'?Math.floor((Date.now()-recordingStartedAt)/1000):null,createdAt:Date.now(),game:m.gameNumber||1});
+  const target=m.gameTarget||21;
+  const gameWon=(m.scoreA>=target||m.scoreB>=target)&&Math.abs(m.scoreA-m.scoreB)>=2||m.scoreA===30||m.scoreB===30;
+  if(gameWon){
+    const winner=m.scoreA>m.scoreB?'A':'B';
+    if(winner==='A')m.gamesA=(m.gamesA||0)+1;else m.gamesB=(m.gamesB||0)+1;
+    m.gameScores=m.gameScores||[];m.gameScores.push({game:m.gameNumber||1,a:m.scoreA,b:m.scoreB,winner});
+    if(m.gamesA>=2||m.gamesB>=2){
+      m.status='match-point-complete';
+      toast(`Team ${winner} wins the match!`);
+    }else{
+      m.gameNumber=(m.gameNumber||1)+1;m.scoreA=0;m.scoreB=0;
+      toast(`Team ${winner} wins the game. Next game starting.`);
+    }
+  }
+  $('scoreA').textContent=m.scoreA;$('scoreB').textContent=m.scoreB;
+  await updateLiveGameLabel();await saveApp();
+  if(!gameWon)toast(`Point added to Team ${team}.`);
 }
 async function markMoment(type){
   if(!activeMatch)return;
@@ -361,7 +389,7 @@ async function shareFile(file,title,text){
 }
 function reportText(m){
   const playersA=m.teamA.map(p=>p.name).join(' & '),playersB=m.teamB.map(p=>p.name).join(' & ');
-  return [`HE-MAN MATCH REPORT`,`Match: ${m.name}`,`Date: ${formatDate(m.createdAt)}`,`Format: ${m.mode}`,`Team A: ${playersA}`,`Team B: ${playersB}`,`Score: ${m.scoreA} - ${m.scoreB}`,`Result: ${m.scoreA===m.scoreB?'Draw / not decided':m.scoreA>m.scoreB?'Team A':'Team B'} leading on logged points`,`Logged point events: ${m.points?.length||0}`,`Highlight markers: ${m.highlights?.length||0}`,`Capture quality: ${m.quality||'Not recorded'}`,`Target court area: ${m.courtRegion?.mode==='single-court-full-view'?'Single-court full view':m.courtRegion?'Custom area':'Not set'}`,``,`NOTE: This report contains manually logged score and marker data. AI shot recognition and awards are not yet active.`].join('\n');
+  return [`HE-MAN MATCH REPORT`,`Match: ${m.name}`,`Date: ${formatDate(m.createdAt)}`,`Format: ${m.mode}`,`Team A: ${playersA}`,`Team B: ${playersB}`,`Score: ${m.scoreA} - ${m.scoreB}`,`Points per game: ${m.gameTarget||21}`,`Games won: Team A ${m.gamesA||0} - Team B ${m.gamesB||0}`,`Game scores: ${(m.gameScores||[]).map(g=>`${g.a}-${g.b}`).join(', ')||'Not completed'}`,`Result: ${m.scoreA===m.scoreB?'Draw / not decided':m.scoreA>m.scoreB?'Team A':'Team B'} leading on logged points`,`Logged point events: ${m.points?.length||0}`,`Highlight markers: ${m.highlights?.length||0}`,`Capture quality: ${m.quality||'Not recorded'}`,`Target court area: ${m.courtRegion?.mode==='single-court-full-view'?'Single-court full view':m.courtRegion?'Custom area':'Not set'}`,``,`NOTE: This report contains manually logged score and marker data. AI shot recognition and awards are not yet active.`].join('\n');
 }
 async function shareReport(id){const m=app.matches.find(x=>x.id===id);if(!m)return;const file=new File([reportText(m)],`he-man-${id.slice(0,8)}-report.txt`,{type:'text/plain'});await shareFile(file,'He-man match report',m.name);}
 async function shareVideo(id){const m=app.matches.find(x=>x.id===id);if(!m)return;const blob=await getVideoBlob(m);if(!blob){toast('No video is saved for this match.');return;}const ext=(m.videoMime||'').includes('mp4')?'mp4':'webm';const file=new File([blob],`he-man-${id.slice(0,8)}-match.${ext}`,{type:m.videoMime||blob.type});await shareFile(file,'He-man match video',m.name);}
@@ -404,12 +432,13 @@ function wire(){
   });
   $('heroStartBtn').onclick=beginSetup;$('profileTopBtn').onclick=()=>showView('profile');$('editProfileBtn').onclick=()=>showView('profile');
   $('formatSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-format]');if(!b)return;draftFormat=b.dataset.format;document.querySelectorAll('[data-format]').forEach(x=>x.classList.toggle('selected',x===b));draftPhotos={A:[],B:[]};renderTeamFields();});
+  $('scoreTargetSwitch')?.addEventListener('click',e=>{const b=e.target.closest('[data-target]');if(!b)return;draftScoreTarget=Number(b.dataset.target)===15?15:21;document.querySelectorAll('#scoreTargetSwitch [data-target]').forEach(x=>x.classList.toggle('selected',x===b));});
   $('createMatchBtn').onclick=createMatch;
   $('matchSelfPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;matchSelfPhotoKey=`checkin-photo-${uid()}`;await handlePhotoInput(f,matchSelfPhotoKey);const url=await blobUrl(matchSelfPhotoKey);$('matchCheckinAvatar').innerHTML=url?`<img src="${url}" alt="Match-day photo"/>`:'+';$('matchPhotoLabel').textContent='Match-day photo saved on this device.';toast('Match-day photo added.');});
   $('ownerPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;app.owner.photoKey='owner-photo';await handlePhotoInput(f,app.owner.photoKey);await saveApp();await renderProfile();toast('Recorder photo saved on this device.');});
   $('saveOwnerBtn').onclick=saveOwnerProfile;
   ['A','B'].forEach(team=>{ $(`team${team}Fields`).addEventListener('change',e=>{const input=e.target.closest('input[type=file]');if(!input)return;const match=input.id.match(/^photo([AB])(\d)$/);if(!match)return;const i=Number(match[2]);const file=input.files?.[0];if(!file)return;const key=`player-photo-draft-${team}-${i}-${uid()}`;handlePhotoInput(file,key).then(()=>{draftPhotos[team][i]=key;toast('Player photo added.');});}); });
-  $('enableCameraBtn').onclick=requestCamera;wireCourtSelector();$('recordBtn').onclick=startRecording;$('stopRecordBtn').onclick=stopRecording;
+  $('enableCameraBtn').onclick=async()=>{await requestLandscapeMode();await requestCamera();};wireCourtSelector();$('recordBtn').onclick=startRecording;$('stopRecordBtn').onclick=stopRecording;
   $('pointA').onclick=()=>addPoint('A');$('pointB').onclick=()=>addPoint('B');$('markRallyBtn').onclick=()=>markMoment('best-rally');$('markMomentBtn').onclick=()=>markMoment('moment');$('finishMatchBtn').onclick=finishMatch;
   $('allPlayers').addEventListener('change',async e=>{const input=e.target.closest('input[data-player-photo]');if(!input?.files?.[0])return;const p=app.players.find(x=>x.id===input.dataset.playerPhoto);if(!p)return;const key=`player-photo-${p.id}`;await handlePhotoInput(input.files[0],key);p.photoKey=key;await saveApp();renderPlayers();toast(`${p.name}'s photo saved.`);});
   $('exportBackupBtn').onclick=async()=>{const backup={product:'He-man',exportedAt:new Date().toISOString(),owner:app.owner,players:app.players,matches:app.matches,note:'Metadata backup only. Large video files and photos remain in local device storage.'};const file=new File([JSON.stringify(backup,null,2)],'he-man-local-backup.json',{type:'application/json'});await shareFile(file,'He-man local backup','Player profiles and match metadata');};
