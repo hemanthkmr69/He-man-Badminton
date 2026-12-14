@@ -306,55 +306,16 @@ h1 span,.page-heading h1 span{color:#d7b66b}
  .hero-copy h1{font-size:48px}
 }
 
+/* Saved player suggestions and per-player analytics */
+.saved-player-hint{display:block;color:#9e9687;font-size:9px;margin:7px 2px 0}
+.player-row{cursor:pointer}
+.player-row:active{border-color:#d7b66b}
+.player-analytics{margin-top:16px;border-color:rgba(215,182,107,.3)}
+.player-analytics h2{margin:8px 0 4px;font-size:24px}
+.player-analytics .detail-grid{margin-top:15px}
+.player-analytics .section-heading{margin-top:22px}
+.player-analytics .event-row{font-size:11px}
 
-/* Premium hero artwork: visible shuttlecock with warm cinematic lighting */
-.hero-card{
-  min-height:430px;
-  isolation:isolate;
-  background:
-    radial-gradient(ellipse at 82% 72%,rgba(190,145,67,.18),transparent 38%),
-    linear-gradient(110deg,#070706 0%,#090806 58%,#120e08 100%);
-  border-color:rgba(218,184,111,.34);
-  box-shadow:0 24px 70px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,230,180,.07);
-}
-.hero-art{
-  display:block!important;
-  position:absolute;
-  z-index:1;
-  width:82%;
-  height:78%;
-  right:-7%;
-  bottom:-1%;
-  top:auto;
-  opacity:1!important;
-  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 18%,rgba(0,0,0,.95) 48%,#000 100%);
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 18%,rgba(0,0,0,.95) 48%,#000 100%);
-  pointer-events:none;
-}
-.hero-art img{
-  display:block!important;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:68% 58%;
-  filter:brightness(1.13) contrast(1.06) saturate(.88);
-}
-.hero-copy{z-index:3;max-width:70%}
-.hero-copy h1{font-weight:560}
-.hero-copy p{color:#d0c8b8}
-.hero-glow{
-  display:block;
-  z-index:0;
-  width:240px;height:240px;
-  right:4%;bottom:8%;top:auto;
-  background:#d2a24d;
-  filter:blur(100px);
-  opacity:.13;
-}
-@media(max-width:540px){
-  .hero-card{min-height:430px;padding:26px 20px 24px}
-  .hero-copy{max-width:78%}
-  .hero-copy h1{font-size:clamp(38px,10vw,46px)}
-  .hero-copy p{max-width:210px}
-  .hero-art{width:88%;height:62%;right:-17%;bottom:0;opacity:.94!important}
-}
+.camera-side-rule{border-color:rgba(215,182,107,.32)}
+.camera-rule-check{display:flex;align-items:flex-start;gap:10px;color:#e5dcc9;font-size:12px;line-height:1.5;padding:12px 2px 2px}
+.camera-rule-check input{width:20px;height:20px;accent-color:#d7b66b;flex:none;margin:0}

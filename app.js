@@ -79,12 +79,51 @@ function renderMatches(){
   const items=[...app.matches].sort((a,b)=>b.createdAt-a.createdAt);
   $('allMatches').innerHTML=items.length?items.map(matchRow).join(''):`<div class="empty-state"><span>◌</span><b>No matches yet</b><p>Start your first session to build your archive.</p></div>`;
 }
+function playerStats(playerId){
+  const appearances=[];
+  let wins=0,losses=0,draws=0,pointsFor=0,pointsAgainst=0,completed=0;
+  for(const m of app.matches){
+    const inA=(m.teamA||[]).some(p=>p.id===playerId);
+    const inB=(m.teamB||[]).some(p=>p.id===playerId);
+    if(!inA&&!inB)continue;
+    const side=inA?'A':'B';
+    const own=Number(side==='A'?m.scoreA:m.scoreB)||0;
+    const other=Number(side==='A'?m.scoreB:m.scoreA)||0;
+    pointsFor+=own;pointsAgainst+=other;
+    let result='In progress';
+    if(m.status==='completed'){
+      completed++;
+      if(own>other){wins++;result='Win';}
+      else if(own<other){losses++;result='Loss';}
+      else {draws++;result='Draw';}
+    }
+    appearances.push({match:m,own,other,result});
+  }
+  const decided=wins+losses+draws;
+  const finished=appearances.filter(x=>x.match.status==='completed').sort((a,b)=>b.match.createdAt-a.match.createdAt);
+  const recentFive=finished.slice(0,5);
+  const form=recentFive.map(x=>x.result==='Win'?'W':x.result==='Loss'?'L':'D').join(' · ')||'—';
+  const avgFor=completed?Math.round(pointsFor/completed*10)/10:0;
+  const avgAgainst=completed?Math.round(pointsAgainst/completed*10)/10:0;
+  const bestScore=finished.reduce((best,x)=>Math.max(best,x.own),0);
+  let streak=0,streakType=finished[0]?.result||'';
+  for(const x of finished){if(x.result!==streakType)break;streak++;}
+  return {appearances,wins,losses,draws,completed,pointsFor,pointsAgainst,pointDiff:pointsFor-pointsAgainst,winRate:decided?Math.round(wins/decided*100):0,form,avgFor,avgAgainst,bestScore,streak,streakType};
+}
 async function renderPlayers(){
   $('allPlayers').innerHTML=app.players.length?await Promise.all(app.players.map(async p=>{
     const url=await blobUrl(p.photoKey);
-    const matches=app.matches.filter(m=>[...(m.teamA||[]),...(m.teamB||[])].some(x=>x.id===p.id)).length;
-    return `<div class="match-row player-row"><div class="avatar">${url?`<img src="${url}" alt="${esc(p.name)}"/>`:esc(p.name.slice(0,1).toUpperCase())}</div><div class="match-row-main"><b>${esc(p.name)}</b><small>${matches} MATCH${matches===1?'':'ES'} · ${p.photoKey?'PHOTO SAVED':'PHOTO NEEDED'}</small></div><label class="photo-mini">${p.photoKey?'UPDATE PHOTO':'ADD PHOTO'}<input type="file" accept="image/*" capture="user" data-player-photo="${esc(p.id)}"></label></div>`;
+    const stats=playerStats(p.id);
+    return `<div class="match-row player-row" data-player-profile="${esc(p.id)}"><div class="avatar">${url?`<img src="${url}" alt="${esc(p.name)}"/>`:esc(p.name.slice(0,1).toUpperCase())}</div><div class="match-row-main"><b>${esc(p.name)}</b><small>${stats.appearances.length} MATCH${stats.appearances.length===1?'':'ES'} · ${stats.winRate}% WIN RATE · VIEW STATS</small></div><label class="photo-mini">${p.photoKey?'UPDATE PHOTO':'ADD PHOTO'}<input type="file" accept="image/*" capture="user" data-player-photo="${esc(p.id)}"></label></div>`;
   })).then(x=>x.join('')):`<div class="empty-state"><span>◉</span><b>No player profiles yet</b><p>Add players when setting up a match.</p></div>`;
+  $('playerAnalyticsPanel').innerHTML='';
+}
+async function renderPlayerAnalytics(playerId){
+  const p=app.players.find(x=>x.id===playerId);if(!p)return;
+  const s=playerStats(playerId);
+  const recent=s.appearances.slice().sort((a,b)=>b.match.createdAt-a.match.createdAt).slice(0,8);
+  const history=recent.map(x=>`<div class="event-row"><span>${esc(x.match.name||'Badminton match')} · ${x.result}</span><small>${x.own} : ${x.other}</small></div>`).join('')||'<p class="tiny-note">No match history yet. This profile will collect stats as the player participates.</p>';
+  $('playerAnalyticsPanel').innerHTML=`<div class="panel player-analytics"><div class="eyebrow">PLAYER PERFORMANCE</div><h2>${esc(p.name)}</h2><p class="tiny-note">Individual profile · team-level match results. Doubles results are shared by both teammates.</p><div class="detail-grid"><div class="detail-metric"><b>${s.appearances.length}</b><small>MATCHES</small></div><div class="detail-metric"><b>${s.winRate}%</b><small>WIN RATE</small></div><div class="detail-metric"><b>${s.wins}</b><small>WINS</small></div><div class="detail-metric"><b>${s.losses}</b><small>LOSSES</small></div><div class="detail-metric"><b>${s.pointsFor}</b><small>TEAM POINTS FOR</small></div><div class="detail-metric"><b>${s.pointsAgainst}</b><small>TEAM POINTS AGAINST</small></div><div class="detail-metric"><b>${s.pointDiff>0?'+':''}${s.pointDiff}</b><small>POINT DIFFERENCE</small></div><div class="detail-metric"><b>${s.draws}</b><small>DRAWS</small></div><div class="detail-metric"><b>${s.avgFor}</b><small>AVG TEAM POINTS FOR</small></div><div class="detail-metric"><b>${s.avgAgainst}</b><small>AVG TEAM POINTS AGAINST</small></div><div class="detail-metric"><b>${s.bestScore}</b><small>BEST TEAM SCORE</small></div><div class="detail-metric"><b>${s.form}</b><small>LAST 5 RESULTS</small></div><div class="detail-metric"><b>${s.streak}</b><small>CURRENT ${esc(s.streakType||'')} STREAK</small></div></div><div class="section-heading"><h2>Recent matches</h2></div>${history}<p class="tiny-note">These are team score statistics, not individual shot or movement analytics. Those require validated player tracking and shot recognition.</p></div>`;
 }
 async function renderProfile(){
   $('ownerName').value=app.owner.name||'';
@@ -102,12 +141,28 @@ function beginSetup(){
 }
 function renderTeamFields(){
   const count=draftFormat==='doubles'?2:1;
+  const list=$('savedPlayerNames');
+  if(list) list.innerHTML=app.players.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${esc(p.name)}"></option>`).join('');
   for(const team of ['A','B']){
     const holder=$(`team${team}Fields`);
     holder.innerHTML=Array.from({length:count},(_,i)=>{
       const key=`${team}${i}`;
-      return `<div class="player-field"><div class="player-field-top"><div class="avatar">${team}${i+1}</div><input type="text" id="name${key}" placeholder="${team==='A'?'Team A':'Team B'} player ${i+1} name" maxlength="60" aria-label="Team ${team} player ${i+1} name"/><label class="photo-mini">＋ PHOTO<input type="file" accept="image/*" capture="user" id="photo${key}" /></label></div></div>`;
+      return `<div class="player-field"><div class="player-field-top"><div class="avatar" id="avatar${key}">${team}${i+1}</div><input type="text" id="name${key}" list="savedPlayerNames" autocomplete="off" placeholder="${team==='A'?'Team A':'Team B'} player ${i+1} name" maxlength="60" aria-label="Team ${team} player ${i+1} name"/><label class="photo-mini">＋ PHOTO<input type="file" accept="image/*" capture="user" id="photo${key}" /></label></div><small class="saved-player-hint">Choose an existing player or type a new name.</small></div>`;
     }).join('');
+    for(let i=0;i<count;i++){
+      const input=$(`name${team}${i}`);
+      input.addEventListener('change',async()=>{
+        const p=app.players.find(x=>x.name.trim().toLocaleLowerCase()===input.value.trim().toLocaleLowerCase());
+        if(!p)return;
+        draftPhotos[team][i]=p.photoKey||'';
+        const avatar=$(`avatar${team}${i}`);
+        if(avatar){
+          const url=await blobUrl(p.photoKey);
+          avatar.innerHTML=url?`<img src="${url}" alt="${esc(p.name)}"/>`:esc(p.name.slice(0,1).toUpperCase());
+        }
+        toast(`${p.name} selected from saved players.`);
+      });
+    }
   }
 }
 function readDraft(){
@@ -127,13 +182,13 @@ function ensurePlayerProfile(name,photoKey){
 async function createMatch(){
   $('setupError').textContent='';
   if(!app.owner.name.trim()||!app.owner.photoKey){$('setupError').textContent='Set up your name and permanent profile photo first.';showView('profile');return;}
-  if(!matchSelfPhotoKey){$('setupError').textContent='Take or choose your required match-day photo before continuing.';return;}
+  if(!$('confirmCameraSides')?.checked){$('setupError').textContent='Confirm that Team A is nearest to the camera and Team B is on the far side.';return;}
   const teams=readDraft();
   if([...teams.A,...teams.B].some(x=>!x.name)){$('setupError').textContent='Enter the name of every player on Team A and Team B.';return;}
   const teamA=teams.A.map(p=>ensurePlayerProfile(p.name,p.photoKey));
   const teamB=teams.B.map(p=>ensurePlayerProfile(p.name,p.photoKey));
   const now=Date.now();
-  const m={id:uid(),name:$('matchLabel').value.trim()||`${teamA.map(p=>p.name).join(' & ')} vs ${teamB.map(p=>p.name).join(' & ')}`,createdAt:now,mode:draftFormat,teamA,teamB,scoreA:0,scoreB:0,points:[],highlights:[],status:'in-progress',recorderCheckinPhotoKey:matchSelfPhotoKey,videoChunks:[],videoMime:'',quality:'',camera:{},courtRegion:{x:0,y:0,width:1,height:1,mode:'single-court-full-view',selectedAt:now},finishedAt:null};
+  const m={id:uid(),name:$('matchLabel').value.trim()||`${teamA.map(p=>p.name).join(' & ')} vs ${teamB.map(p=>p.name).join(' & ')}`,createdAt:now,mode:draftFormat,teamA,teamB,cameraSideRule:{teamA:'near-camera',teamB:'far-camera',confirmed:true},scoreA:0,scoreB:0,points:[],highlights:[],status:'in-progress',recorderCheckinPhotoKey:matchSelfPhotoKey,videoChunks:[],videoMime:'',quality:'',camera:{},courtRegion:{x:0,y:0,width:1,height:1,mode:'single-court-full-view',selectedAt:now},finishedAt:null};
   app.matches.push(m);app.activeMatchId=m.id;activeMatch=m;
   await saveApp();$('liveMatchName').textContent=m.name;$('liveTeamA').textContent=teamA.map(x=>x.name).join(' / ');$('liveTeamB').textContent=teamB.map(x=>x.name).join(' / ');$('scoreA').textContent='0';$('scoreB').textContent='0';
   $('cameraPlaceholder').style.display='flex';$('cameraWrap')?.classList.remove('active','selecting-court');$('cameraPreview').srcObject=null;courtSelectionMode=false;courtDragStart=null;courtDraftRect=null;drawCourtRegion();updateCourtSelectionUI();$('recordBadge').textContent='● READY';$('recordBadge').classList.remove('recording');$('qualityStatus').textContent='Not connected';$('cameraModeLabel').textContent='CAMERA NOT STARTED';$('recordBtn').disabled=false;$('stopRecordBtn').disabled=true;
@@ -366,12 +421,13 @@ async function handlePhotoInput(file, key){if(!file)return;const blob=file.slice
 function wire(){
   document.body.addEventListener('click',e=>{
     const nav=e.target.closest('[data-nav]');if(nav){if(nav.dataset.nav==='setup'){beginSetup();}else showView(nav.dataset.nav);return;}
+    const playerRow=e.target.closest('[data-player-profile]');
+    if(playerRow&&!e.target.closest('label')){renderPlayerAnalytics(playerRow.dataset.playerProfile);return;}
     const row=e.target.closest('[data-match]');if(row){openMatchDetail(row.dataset.match);return;}
   });
   $('heroStartBtn').onclick=beginSetup;$('profileTopBtn').onclick=()=>showView('profile');$('editProfileBtn').onclick=()=>showView('profile');
   $('formatSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-format]');if(!b)return;draftFormat=b.dataset.format;document.querySelectorAll('[data-format]').forEach(x=>x.classList.toggle('selected',x===b));draftPhotos={A:[],B:[]};renderTeamFields();});
   $('createMatchBtn').onclick=createMatch;
-  $('matchSelfPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;matchSelfPhotoKey=`checkin-photo-${uid()}`;await handlePhotoInput(f,matchSelfPhotoKey);const url=await blobUrl(matchSelfPhotoKey);$('matchCheckinAvatar').innerHTML=url?`<img src="${url}" alt="Match-day photo"/>`:'+';$('matchPhotoLabel').textContent='Match-day photo saved on this device.';toast('Match-day photo added.');});
   $('ownerPhotoInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;app.owner.photoKey='owner-photo';await handlePhotoInput(f,app.owner.photoKey);await saveApp();await renderProfile();toast('Recorder photo saved on this device.');});
   $('saveOwnerBtn').onclick=saveOwnerProfile;
   ['A','B'].forEach(team=>{ $(`team${team}Fields`).addEventListener('change',e=>{const input=e.target.closest('input[type=file]');if(!input)return;const match=input.id.match(/^photo([AB])(\d)$/);if(!match)return;const i=Number(match[2]);const file=input.files?.[0];if(!file)return;const key=`player-photo-draft-${team}-${i}-${uid()}`;handlePhotoInput(file,key).then(()=>{draftPhotos[team][i]=key;toast('Player photo added.');});}); });

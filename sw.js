@@ -1,4 +1,4 @@
-const CACHE_NAME = 'he-man-premium-20261214-2';
+const CACHE_NAME = 'he-man-player-photo-teamA-2';
 const CORE = ['./', './index.html', './styles.css', './app.js', './assets/hero-shuttlecock.png'];
 
 self.addEventListener('install', event => {
