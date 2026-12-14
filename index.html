@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="description" content="He-man — AI badminton match companion" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="He-man" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>He-man | AI Badminton</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img src="heman-icon-192.png" alt="He-man" class="brand-icon" />
+        <div><div class="brand-name">HE-MAN<span>™</span></div><div class="brand-sub">AI BADMINTON COMPANION</div></div>
+      </div>
+      <button class="icon-btn" id="profileTopBtn" aria-label="Profile">◉</button>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="view-home">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="eyebrow"><i class="pulse-dot"></i> MATCH INTELLIGENCE SYSTEM</div>
+            <h1>Own the<br/><span>next rally.</span></h1>
+            <p>Record. Analyse. Improve. Every match becomes a better player.</p>
+            <button class="primary-btn" id="heroStartBtn">＋ &nbsp; START NEW MATCH</button>
+          </div>
+          <div class="hero-art"><img src="assets/hero-shuttlecock.png" alt="He-man badminton" /></div>
+          <div class="hero-glow"></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR COURT, YOUR DATA</div><h2>Performance hub</h2></div><span class="live-pill"><i></i> LOCAL FIRST</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon">▣</span><strong id="statMatches">0</strong><small>MATCHES</small></article>
+          <article class="stat-card"><span class="stat-icon">◈</span><strong id="statPlayers">0</strong><small>PLAYERS</small></article>
+          <article class="stat-card"><span class="stat-icon">↗</span><strong id="statPoints">0</strong><small>POINTS LOGGED</small></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Match history</h2></div><button class="text-btn" data-nav="matches">VIEW ALL ↗</button></div>
+        <div id="recentMatches" class="stack-list"><div class="empty-state compact"><span>◌</span><p>Your first match will appear here.</p></div></div>
+        <div class="notice-card"><span class="notice-icon">✦</span><div><b>Built to keep getting smarter</b><p>AI vision, shot recognition and coaching modules are designed as upgradeable components. This starter version records matches and captures your match data locally.</p></div></div>
+      </section>
+
+      <section class="view" id="view-setup">
+        <div class="page-heading"><div class="eyebrow">NEW SESSION / 01</div><h1>Set up your<br/><span>match.</span></h1><p>Register the players before the first serve.</p></div>
+        <div class="panel">
+          <div class="panel-title"><span class="step-number">01</span><div><h3>Match format</h3><p>Choose singles or doubles.</p></div></div>
+          <div class="segmented" id="formatSwitch"><button class="selected" data-format="doubles">DOUBLES</button><button data-format="singles">SINGLES</button></div>
+          <label class="field-label" for="matchLabel">MATCH NAME <span>OPTIONAL</span></label>
+          <input id="matchLabel" class="text-input" placeholder="Friday evening session" maxlength="60" />
+        </div>
+
+        <div class="panel score-format-panel">
+          <div class="panel-title"><span class="step-number">03</span><div><h3>Points per game</h3><p>Choose the scoring target before the first serve.</p></div></div>
+          <div class="segmented" id="scoreTargetSwitch"><button type="button" class="selected" data-target="21">21 POINTS</button><button type="button" data-target="15">15 POINTS</button></div>
+        </div>
+
+        <div class="panel team-panel team-a">
+          <div class="team-heading"><div class="team-mark">A</div><div><h3>Team A</h3><p>First side of the court</p></div><span class="team-color cyan">TEAM A</span></div>
+          <div id="teamAFields" class="player-fields"></div>
+        </div>
+        <div class="panel team-panel team-b">
+          <div class="team-heading"><div class="team-mark orange-mark">B</div><div><h3>Team B</h3><p>Opposing side of the court</p></div><span class="team-color orange">TEAM B</span></div>
+          <div id="teamBFields" class="player-fields"></div>
+        </div>
+
+        <div class="panel recorder-panel">
+          <div class="panel-title"><span class="step-number">02</span><div><h3>Recorder identity</h3><p>Your permanent profile and a fresh match-day photo are required.</p></div></div>
+          <div class="recorder-row">
+            <div id="recorderAvatar" class="avatar large">?</div>
+            <div class="recorder-copy"><b id="recorderNameLabel">Your profile is not set up</b><small id="recorderPhotoLabel">Add your name and permanent profile photo.</small></div>
+            <button class="outline-btn" id="editProfileBtn">PROFILE</button>
+          </div>
+          <div class="checkin-row"><div id="matchCheckinAvatar" class="avatar">＋</div><div class="recorder-copy"><b>Match-day photo <span class="required-mark">REQUIRED</span></b><small id="matchPhotoLabel">Take a fresh selfie or choose a photo for this match.</small></div><label class="photo-mini">TAKE PHOTO<input id="matchSelfPhotoInput" type="file" accept="image/*" capture="user" /></label></div>
+        </div>
+        <div class="privacy-line">▣ &nbsp; Player photos and match recordings stay on this device by default.</div>
+        <button class="primary-btn full-btn" id="createMatchBtn">CONTINUE TO CAMERA &nbsp; →</button>
+        <div class="form-error" id="setupError" role="alert"></div>
+      </section>
+
+      <section class="view" id="view-live">
+        <div class="live-header"><div><div class="eyebrow"><i class="pulse-dot"></i> LIVE SESSION</div><h2 id="liveMatchName">Match in progress</h2></div><div class="rec-badge" id="recordBadge">● READY</div></div>
+        <div class="camera-wrap" id="cameraWrap">
+          <video id="cameraPreview" autoplay playsinline muted></video>
+          <canvas id="courtSelectionCanvas" aria-label="Draw around the court to analyse"></canvas>
+          <div class="camera-overlay"><span id="cameraModeLabel">CAMERA NOT STARTED</span><span id="recTimer">00:00</span></div>
+          <div id="cameraPlaceholder" class="camera-placeholder"><div class="camera-symbol">◎</div><b>Match camera</b><p>Use your rear camera. He-man requests 4K at 60 FPS first, then 1080p/720p at 60 FPS when supported.</p><button class="outline-btn" id="enableCameraBtn">ENABLE CAMERA</button></div>
+        </div>
+        <div class="court-select-row">
+          <button class="outline-btn" id="toggleCourtSelectBtn">▧ &nbsp; MARK COURT AREA</button>
+          <button class="outline-btn" id="useFullFrameBtn">SINGLE COURT · FULL VIEW</button>
+          <button class="text-btn" id="clearCourtBtn" disabled>CLEAR</button>
+          <small id="courtSelectStatus">Single-court mode uses the full camera view by default. Mark a smaller area to exclude spectators or neighbouring activity.</small>
+        </div>
+        <div class="camera-controls"><button class="primary-btn record-btn" id="recordBtn">● &nbsp; START RECORDING</button><button class="outline-btn" id="stopRecordBtn" disabled>STOP</button></div>
+        <div class="quality-row"><span>CAPTURE QUALITY</span><b id="qualityStatus">Not connected</b></div>
+        <div class="scoreboard">
+          <div class="score-team"><span class="team-color cyan">TEAM A</span><b id="liveTeamA">Team A</b><strong id="scoreA">0</strong></div>
+          <div class="score-divider">VS</div>
+          <div class="score-team align-right"><span class="team-color orange">TEAM B</span><b id="liveTeamB">Team B</b><strong id="scoreB">0</strong></div>
+        </div>
+        <div class="score-controls"><button id="pointA" class="point-btn cyan-btn">＋ POINT A</button><button id="pointB" class="point-btn orange-btn">＋ POINT B</button></div>
+        <div class="quick-actions"><button id="markRallyBtn" class="quick-action">✦ <span>MARK BEST RALLY</span></button><button id="markMomentBtn" class="quick-action">◉ <span>MARK MOMENT</span></button></div>
+        <div class="panel ai-panel"><div class="ai-orb">✦</div><div><b>AI match analysis</b><p>Live shot recognition, automatic player attribution and commentary are not activated in this first build. Your manual score and highlight markers are being saved for this match.</p></div><span class="beta-tag">MODEL PHASE</span></div>
+        <div class="live-footer"><button class="danger-btn" id="finishMatchBtn">FINISH MATCH</button></div>
+      </section>
+
+      <section class="view" id="view-matches">
+        <div class="page-heading"><div class="eyebrow">YOUR MATCH ARCHIVE</div><h1>Match<br/><span>history.</span></h1><p>Each session is stored as its own record on this device.</p></div>
+        <div id="allMatches" class="stack-list"><div class="empty-state"><span>◌</span><b>No matches yet</b><p>Start your first session to build your archive.</p></div></div>
+      </section>
+
+      <section class="view" id="view-players">
+        <div class="page-heading"><div class="eyebrow">PLAYER INTELLIGENCE</div><h1>Your player<br/><span>profiles.</span></h1><p>Players are created from the names entered for each match.</p></div>
+        <div id="allPlayers" class="stack-list"><div class="empty-state"><span>◉</span><b>No player profiles yet</b><p>Add players when setting up a match.</p></div></div>
+      </section>
+
+      <section class="view" id="view-profile">
+        <div class="page-heading"><div class="eyebrow">DEVICE OWNER</div><h1>Your He-man<br/><span>profile.</span></h1><p>A profile photo is required to record a match.</p></div>
+        <div class="panel profile-editor">
+          <div class="profile-photo-wrap"><div id="profileEditorAvatar" class="avatar profile-avatar">?</div><label class="photo-pick-btn" for="ownerPhotoInput">＋ PHOTO</label><input id="ownerPhotoInput" type="file" accept="image/*" capture="user" hidden /></div>
+          <label class="field-label" for="ownerName">YOUR NAME</label><input id="ownerName" class="text-input" placeholder="Enter your name" maxlength="60" />
+          <button class="primary-btn full-btn" id="saveOwnerBtn">SAVE PROFILE</button>
+          <p class="tiny-note">Photo is stored in this app's local database. Use your camera or choose an existing photo.</p>
+        </div>
+        <div class="panel"><div class="panel-title"><span class="step-number">▣</span><div><h3>Local data</h3><p>Match videos, player photos and match records are stored on this device.</p></div></div><button class="outline-btn full-btn" id="exportBackupBtn">EXPORT LOCAL BACKUP</button></div>
+      </section>
+
+      <section class="view" id="view-detail">
+        <button class="back-link" data-nav="matches">← MATCH HISTORY</button>
+        <div id="matchDetailContent"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-nav="home"><span>⌂</span><small>HOME</small></button>
+      <button class="nav-item" data-nav="setup"><span>＋</span><small>NEW MATCH</small></button>
+      <button class="nav-item" data-nav="matches"><span>▤</span><small>MATCHES</small></button>
+      <button class="nav-item" data-nav="players"><span>◉</span><small>PLAYERS</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
